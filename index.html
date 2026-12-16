@@ -79,6 +79,53 @@
       transform: rotate(-90deg);
       transform-origin: 50% 50%;
     }
+
+    /* Yoga & Kundalini SVG Animations */
+    @keyframes yogaBreathHalo {
+      0%, 100% { transform: scale(0.88); opacity: 0.25; }
+      50% { transform: scale(1.12); opacity: 0.6; }
+    }
+    @keyframes yogaCatCowSpine {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-8px) scaleY(1.06); }
+    }
+    @keyframes yogaCobraLift {
+      0%, 100% { transform: translateY(4px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-4deg); }
+    }
+    @keyframes yogaDownDogPulse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes yogaSpinalRock {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(7deg); }
+    }
+    @keyframes yogaFireBelly {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(1.16); }
+    }
+    @keyframes yogaEgoArms {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-3deg); }
+    }
+    @keyframes yogaChildBreathe {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.05); }
+    }
+    @keyframes yogaSavasanaFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .yoga-halo { transform-origin: 110px 85px; animation: yogaBreathHalo 4s ease-in-out infinite; }
+    .anim-catcow { transform-origin: 110px 95px; animation: yogaCatCowSpine 4s ease-in-out infinite; }
+    .anim-cobra { transform-origin: 95px 120px; animation: yogaCobraLift 4.5s ease-in-out infinite; }
+    .anim-downdog { transform-origin: 110px 110px; animation: yogaDownDogPulse 3.8s ease-in-out infinite; }
+    .anim-spinal { transform-origin: 110px 128px; animation: yogaSpinalRock 2.6s ease-in-out infinite; }
+    .anim-fire { transform-origin: 110px 102px; animation: yogaFireBelly 0.55s ease-in-out infinite; }
+    .anim-ego { transform-origin: 110px 90px; animation: yogaEgoArms 0.6s ease-in-out infinite; }
+    .anim-child { transform-origin: 110px 125px; animation: yogaChildBreathe 4.5s ease-in-out infinite; }
+    .anim-savasana { transform-origin: 110px 125px; animation: yogaSavasanaFloat 5s ease-in-out infinite; }
   </style>
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white pb-20 sm:pb-6 transition-colors duration-200">
@@ -118,15 +165,30 @@
           <i data-lucide="sun" id="theme-icon" class="w-4 h-4"></i>
         </button>
 
-        <button onclick="openAiCoachModal()" title="AI Workout & Tabata Coach" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30 text-xs font-bold transition active:scale-95">
-          <i data-lucide="sparkles" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">AI Coach</span>
-        </button>
+        <div class="relative" id="header-settings-wrapper">
+          <button onclick="toggleHeaderSettingsMenu(event)" id="btn-header-settings" title="Pengaturan, AI Coach & Riwayat" class="p-2 sm:p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition active:scale-95">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+          </button>
 
-        <button onclick="openSettingsModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition active:scale-95">
-          <i data-lucide="sheet" class="w-4 h-4 text-emerald-500 dark:text-emerald-400"></i>
-          <span class="hidden sm:inline">Sheets & AI</span>
-        </button>
+          <div id="header-settings-menu" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-1.5 z-50 space-y-1">
+            <button onclick="closeHeaderSettingsMenu(); openAiCoachModal();" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-300 transition">
+              <i data-lucide="sparkles" class="w-4 h-4 text-indigo-500"></i>
+              <span>AI Coach</span>
+            </button>
+            <button onclick="closeHeaderSettingsMenu(); openSettingsModal();" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-300 transition">
+              <i data-lucide="sheet" class="w-4 h-4 text-emerald-500"></i>
+              <span>Sheets &amp; AI</span>
+            </button>
+            <button onclick="closeHeaderSettingsMenu(); switchTab('history');" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-teal-500/10 hover:text-teal-600 dark:hover:text-teal-300 transition">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-teal-500"></i>
+              <span>Riwayat &amp; Progres</span>
+            </button>
+            <button onclick="closeHeaderSettingsMenu(); openCalculatorModal();" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-sky-500/10 hover:text-sky-600 dark:hover:text-sky-300 transition">
+              <i data-lucide="calculator" class="w-4 h-4 text-sky-500"></i>
+              <span>Kalkulator Barbel &amp; 1RM</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -146,10 +208,11 @@
           <i data-lucide="timer" class="w-4 h-4"></i>
           <span>Timer & Tabata</span>
         </button>
-        <button onclick="switchTab('history')" data-tab="history" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition">
-          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-          <span>Riwayat & Progres</span>
+        <button onclick="switchTab('yoga')" data-tab="yoga" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition">
+          <i data-lucide="wind" class="w-4 h-4"></i>
+          <span>Yoga & Kundalini</span>
         </button>
+
       </nav>
     </div>
   </header>
@@ -357,53 +420,6 @@
             </div>
           </div>
 
-          <!-- Kalkulator Plat Barbel & 1RM Estimator -->
-          <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-lg space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <i data-lucide="calculator" class="w-5 h-5 text-sky-500 dark:text-sky-400"></i>
-                <h2 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Kalkulator Barbel & 1RM</h2>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Target Beban (kg)</label>
-                <input type="number" id="plate-target-weight" value="60" min="10" step="2.5" oninput="calculatePlates()" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-base font-bold text-slate-900 dark:text-white focus:outline-none focus:border-sky-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Stik Barbel (kg)</label>
-                <select id="plate-bar-weight" onchange="calculatePlates()" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-sky-500">
-                  <option value="20">20 kg (Olympic)</option>
-                  <option value="15">15 kg (Women/Tech)</option>
-                  <option value="10">10 kg (EZ Curl)</option>
-                </select>
-              </div>
-            </div>
-
-            <div id="plate-result-box" class="bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-              <!-- Visualisasi plat barbel diisi oleh JS -->
-            </div>
-
-            <!-- Estimator One-Rep Max (1RM) -->
-            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Estimator Kekuatan Maksimal (1RM)</p>
-              <div class="grid grid-cols-3 gap-2 items-end">
-                <div>
-                  <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Beban (kg)</label>
-                  <input type="number" id="orm-weight" value="60" min="1" step="2.5" oninput="calculate1RM()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white" />
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Repetisi</label>
-                  <input type="number" id="orm-reps" value="5" min="1" max="30" oninput="calculate1RM()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white" />
-                </div>
-                <div class="bg-emerald-500/15 border border-emerald-500/30 rounded-xl p-2 text-center">
-                  <span class="block text-[10px] font-bold text-emerald-600 dark:text-emerald-400">Estimasi 1RM</span>
-                  <span id="orm-result" class="text-base font-black text-slate-900 dark:text-white">70 kg</span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- KOLOM KANAN: TABATA PROGRAM BUILDER (GERAKAN PER MENIT) -->
@@ -567,12 +583,143 @@
               <option value="all">Semua Tipe Latihan</option>
               <option value="program">Program Terjadwal</option>
               <option value="tabata">Tabata HIIT</option>
+              <option value="yoga">Yoga &amp; Kundalini</option>
               <option value="freestyle">Latihan Bebas</option>
             </select>
           </div>
         </div>
 
         <div id="workout-logs-list" class="space-y-3">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: YOGA & KUNDALINI (ANIMASI SVG + GUIDED TIMER)                -->
+    <!-- =================================================================== -->
+    <section id="view-yoga" class="tab-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Yoga, Kundalini &amp; Active Recovery</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Panduan animasi SVG, program pemulihan aktif, dan penyusun program AI</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openAiCoachModal('yoga')" class="px-3 py-2 rounded-xl bg-indigo-600/15 hover:bg-indigo-600/25 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>AI Yoga</span>
+          </button>
+          <button onclick="openYogaEditor()" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Buat Program Yoga</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="yoga-flow-pills">
+        <!-- Diisi dinamis oleh JS -->
+      </div>
+
+      <!-- Stage Utama: Animasi Gerakan + Timer Yoga Live -->
+      <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Panel Animasi SVG -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 relative overflow-hidden">
+            <div class="w-full flex items-center justify-between text-[11px] font-bold uppercase tracking-wider mb-2">
+              <span id="yoga-stage-category" class="px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-600 dark:text-teal-300 border border-teal-500/30">Kundalini</span>
+              <span id="yoga-step-counter" class="text-slate-500 dark:text-slate-400">Pose 1 / 5</span>
+            </div>
+
+            <div id="yoga-svg-stage" class="w-full max-w-[260px] aspect-[220/170] flex items-center justify-center my-1">
+              <!-- SVG Animasi diisi JS -->
+            </div>
+
+            <div id="yoga-breath-cue" class="mt-2 px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs font-semibold text-indigo-700 dark:text-indigo-300 text-center w-full">
+              Tarik napas dalam • Embuskan perlahan
+            </div>
+          </div>
+
+          <!-- Panel Kontrol & Panduan Pose -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 id="yoga-pose-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Spinal Flex (Sufi Rock)</h3>
+                <p id="yoga-pose-subtitle" class="text-xs font-semibold text-teal-600 dark:text-teal-400 mt-0.5">Kundalini Kriya • Tulang Belakang</p>
+              </div>
+              <div class="text-right">
+                <div id="yoga-timer-clock" class="font-mono text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">01:00</div>
+                <p id="yoga-flow-name-label" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Kundalini Morning Kriya</p>
+              </div>
+            </div>
+
+            <!-- Progress Bar Sesi -->
+            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div id="yoga-progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Cara Melakukan:</p>
+              <p id="yoga-pose-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+              <p id="yoga-pose-benefit" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold pt-1"></p>
+            </div>
+
+            <!-- Tombol Kontrol Player -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button onclick="prevYogaStep()" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition flex items-center gap-1">
+                <i data-lucide="skip-back" class="w-4 h-4"></i>
+                <span>Sebelumnya</span>
+              </button>
+              <button id="yoga-play-btn" onclick="toggleYogaTimer()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold shadow transition flex items-center justify-center gap-2">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                <span>Mulai Sesi</span>
+              </button>
+              <button onclick="nextYogaStep()" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition flex items-center gap-1">
+                <span>Berikutnya</span>
+                <i data-lucide="skip-forward" class="w-4 h-4"></i>
+              </button>
+              <button onclick="resetYogaFlow()" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 text-xs font-semibold transition" title="Reset Timer">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              </button>
+              <button onclick="saveCompletedYogaToLog()" class="ml-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Simpan ke Riwayat</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Urutan Pose dalam Flow -->
+        <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Urutan Gerakan dalam Sesi Ini (Klik untuk lompat)</p>
+          <div id="yoga-flow-timeline" class="flex flex-wrap gap-2">
+            <!-- Diisi JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar Program Yoga & Active Recovery Tersimpan -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Program Yoga &amp; Active Recovery Tersimpan</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pilih program untuk diputar, atau edit dan simpan program kustom Anda</p>
+          </div>
+        </div>
+        <div id="yoga-programs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </div>
+
+      <!-- Perpustakaan Pose Yoga & Kundalini (Mini Animasi SVG) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Perpustakaan Gerakan &amp; Pose (Animasi SVG)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Klik kartu pose mana saja untuk melihat animasi besar dan panduan napasnya</p>
+          </div>
+        </div>
+        <div id="yoga-pose-library" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <!-- Diisi dinamis oleh JS -->
         </div>
       </div>
@@ -594,10 +741,11 @@
       <i data-lucide="timer" class="w-5 h-5"></i>
       <span>Tabata</span>
     </button>
-    <button onclick="switchTab('history')" data-tab="history" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-400">
-      <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-      <span>Riwayat</span>
+    <button onclick="switchTab('yoga')" data-tab="yoga" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-400">
+      <i data-lucide="wind" class="w-5 h-5"></i>
+      <span>Yoga</span>
     </button>
+
   </nav>
 
   <!-- ===================================================================== -->
@@ -730,6 +878,128 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MODAL 2B: EDITOR PROGRAM YOGA & ACTIVE RECOVERY                       -->
+  <!-- ===================================================================== -->
+  <div id="yoga-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl my-auto max-h-[92vh] overflow-y-auto space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-500 dark:text-teal-400">
+            <i data-lucide="wind" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="yoga-modal-title" class="font-bold text-lg text-slate-900 dark:text-white">Buat Program Yoga</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Susun urutan pose animasi dan durasi tahan per gerakan</p>
+          </div>
+        </div>
+        <button onclick="closeYogaEditor()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <input type="hidden" id="edit-yoga-id" />
+
+      <div class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-8">
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Program Yoga</label>
+            <input type="text" id="edit-yoga-name" placeholder="Contoh: Active Recovery Setelah Squat" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white font-semibold" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Kategori</label>
+            <select id="edit-yoga-tag" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white font-semibold">
+              <option value="Active Recovery">Active Recovery</option>
+              <option value="Kundalini">Kundalini</option>
+              <option value="Relaksasi">Relaksasi</option>
+              <option value="Mobilitas">Mobilitas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Urutan Pose &amp; Durasi (Detik)</span>
+          <button type="button" onclick="addYogaStepRow()" class="px-2.5 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 text-[11px] font-bold text-teal-600 dark:text-teal-400 border border-teal-500/30 transition">
+            + Tambah Pose
+          </button>
+        </div>
+
+        <div id="yoga-editor-steps-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+        <button onclick="closeYogaEditor()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300">Batal</button>
+        <button onclick="saveYogaProgramFromEditor()" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow">
+          <i data-lucide="save" class="w-4 h-4"></i>
+          <span>Simpan Program Yoga</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2C: KALKULATOR BARBEL & 1RM                                     -->
+  <!-- ===================================================================== -->
+  <div id="calculator-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl my-auto max-h-[92vh] overflow-y-auto space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-500 dark:text-sky-400">
+            <i data-lucide="calculator" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Kalkulator Barbel &amp; 1RM</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Hitung kombinasi plat barbel dan estimasi kekuatan maksimal</p>
+          </div>
+        </div>
+        <button onclick="closeCalculatorModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Target Beban (kg)</label>
+            <input type="number" id="plate-target-weight" value="60" min="10" step="2.5" oninput="calculatePlates()" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-base font-bold text-slate-900 dark:text-white focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Stik Barbel (kg)</label>
+            <select id="plate-bar-weight" onchange="calculatePlates()" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-sky-500">
+              <option value="20">20 kg (Olympic)</option>
+              <option value="15">15 kg (Women/Tech)</option>
+              <option value="10">10 kg (EZ Curl)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="plate-result-box" class="bg-slate-100 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+          <!-- Visualisasi plat barbel diisi oleh JS -->
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Estimator Kekuatan Maksimal (1RM)</p>
+          <div class="grid grid-cols-3 gap-2 items-end">
+            <div>
+              <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Beban (kg)</label>
+              <input type="number" id="orm-weight" value="60" min="1" step="2.5" oninput="calculate1RM()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Repetisi</label>
+              <input type="number" id="orm-reps" value="5" min="1" max="30" oninput="calculate1RM()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white" />
+            </div>
+            <div class="bg-emerald-500/15 border border-emerald-500/30 rounded-xl p-2 text-center">
+              <span class="block text-[10px] font-bold text-emerald-600 dark:text-emerald-400">Estimasi 1RM</span>
+              <span id="orm-result" class="text-base font-black text-slate-900 dark:text-white">70 kg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- MODAL 3: AI WORKOUT & TABATA COACH (GEMINI INTEGRATION)               -->
   <!-- ===================================================================== -->
   <div id="ai-coach-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-sm overflow-y-auto">
@@ -750,15 +1020,18 @@
       </div>
 
       <!-- Mode Selector AI -->
-      <div class="grid grid-cols-3 gap-2">
-        <button onclick="switchAiMode('program')" id="ai-mode-btn-program" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition bg-indigo-600/15 border-indigo-500 text-indigo-600 dark:text-indigo-300">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button onclick="switchAiMode('program')" id="ai-mode-btn-program" class="py-2.5 px-2.5 rounded-xl border text-xs font-bold transition bg-indigo-600/15 border-indigo-500 text-indigo-600 dark:text-indigo-300">
           1. Buat Program
         </button>
-        <button onclick="switchAiMode('tabata')" id="ai-mode-btn-tabata" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+        <button onclick="switchAiMode('tabata')" id="ai-mode-btn-tabata" class="py-2.5 px-2.5 rounded-xl border text-xs font-bold transition border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400">
           2. Buat Tabata
         </button>
-        <button onclick="switchAiMode('evaluate')" id="ai-mode-btn-evaluate" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400">
-          3. Evaluasi Progres
+        <button onclick="switchAiMode('yoga')" id="ai-mode-btn-yoga" class="py-2.5 px-2.5 rounded-xl border text-xs font-bold transition border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+          3. Buat Yoga
+        </button>
+        <button onclick="switchAiMode('evaluate')" id="ai-mode-btn-evaluate" class="py-2.5 px-2.5 rounded-xl border text-xs font-bold transition border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+          4. Evaluasi Progres
         </button>
       </div>
 
@@ -853,11 +1126,13 @@
           <pre id="apps-script-code" class="p-3.5 pt-11 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300 overflow-x-auto max-h-52 leading-relaxed">const LOGS_SHEET = 'WorkoutLogs';
 const PROGRAMS_SHEET = 'Programs';
 const TABATA_SHEET = 'TabataPrograms';
+const YOGA_SHEET = 'YogaPrograms';
 
 function doGet(e) {
   const logsSheet = getOrCreateSheet(LOGS_SHEET, ['ID', 'Tanggal', 'Tipe', 'ProgramID', 'NamaProgram', 'VariasiSesi', 'SetSelesai', 'TotalVolume(kg)', 'DetailJSON']);
   const progSheet = getOrCreateSheet(PROGRAMS_SHEET, ['ProgramID', 'ProgramName', 'JSONData']);
   const tabataSheet = getOrCreateSheet(TABATA_SHEET, ['TabataID', 'TabataName', 'JSONData']);
+  const yogaSheet = getOrCreateSheet(YOGA_SHEET, ['YogaID', 'YogaName', 'JSONData']);
 
   const logRows = logsSheet.getDataRange().getValues();
   const logs = [];
@@ -890,11 +1165,19 @@ function doGet(e) {
     tabataPrograms.push(JSON.parse(tabataRows[i][2]));
   }
 
+  const yogaRows = yogaSheet.getDataRange().getValues();
+  const yogaPrograms = [];
+  for (let i = 1; i < yogaRows.length; i++) {
+    if (!yogaRows[i][0]) continue;
+    yogaPrograms.push(JSON.parse(yogaRows[i][2]));
+  }
+
   return ContentService.createTextOutput(JSON.stringify({
     status: 'success',
     logs: logs,
     programs: programs,
-    tabataPrograms: tabataPrograms
+    tabataPrograms: tabataPrograms,
+    yogaPrograms: yogaPrograms
   })).setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -930,6 +1213,13 @@ function doPost(e) {
     sheet.appendRow(['ProgramID', 'ProgramName', 'JSONData']);
     (payload.programs || []).forEach(p => {
       sheet.appendRow([p.id, p.name, JSON.stringify(p)]);
+    });
+  } else if (payload.action === 'syncYogaPrograms') {
+    const sheet = getOrCreateSheet(YOGA_SHEET, ['YogaID', 'YogaName', 'JSONData']);
+    sheet.clearContents();
+    sheet.appendRow(['YogaID', 'YogaName', 'JSONData']);
+    (payload.yogaPrograms || []).forEach(y => {
+      sheet.appendRow([y.id, y.name, JSON.stringify(y)]);
     });
   } else if (payload.action === 'syncTabataPrograms') {
     const sheet = getOrCreateSheet(TABATA_SHEET, ['TabataID', 'TabataName', 'JSONData']);
@@ -1002,6 +1292,7 @@ function formatDateString(val) {
     const STORAGE_KEYS = {
       PROGRAMS: 'fitlog_programs_v3',
       TABATA_PROGRAMS: 'fitlog_tabata_v3',
+      YOGA_PROGRAMS: 'fitlog_yoga_v3',
       LOGS: 'fitlog_logs_v3',
       TODAY_SESSION: 'fitlog_today_session_v3',
       GAS_URL: 'fitlog_gas_url_v3',
@@ -1021,6 +1312,7 @@ function formatDateString(val) {
 
     let programs = [];
     let tabataPrograms = [];
+    let yogaPrograms = [];
     let workoutLogs = [];
     let todaySessionState = null;
     let freestyleExercises = [];
@@ -1163,6 +1455,15 @@ function formatDateString(val) {
       }
       saveTabataProgramsLocal();
 
+      // Muat Yoga Programs
+      try {
+        const savedYoga = JSON.parse(localStorage.getItem(STORAGE_KEYS.YOGA_PROGRAMS));
+        yogaPrograms = Array.isArray(savedYoga) && savedYoga.length > 0 ? savedYoga : getDefaultYogaPrograms();
+      } catch (e) {
+        yogaPrograms = getDefaultYogaPrograms();
+      }
+      saveYogaProgramsLocal();
+
       // Muat Logs
       try {
         const savedLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS));
@@ -1293,6 +1594,8 @@ function formatDateString(val) {
         renderProgramsView();
       } else if (tabName === 'tools') {
         renderTabataProgramsList();
+      } else if (tabName === 'yoga') {
+        initYogaTab();
       } else if (tabName === 'history') {
         renderHistoryView();
       }
@@ -2757,6 +3060,8 @@ function formatDateString(val) {
 
           const badgeColor = log.type === 'tabata'
             ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
+            : log.type === 'yoga'
+              ? 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/30'
             : log.type === 'freestyle'
               ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30'
               : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30';
@@ -2779,7 +3084,7 @@ function formatDateString(val) {
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
-                  <span><strong class="text-slate-900 dark:text-white">${log.totalSetsCompleted}</strong> ${log.type === 'tabata' ? 'Ronde Tabata' : 'Set Selesai'}</span>
+                  <span><strong class="text-slate-900 dark:text-white">${log.totalSetsCompleted}</strong> ${log.type === 'tabata' ? 'Ronde Tabata' : log.type === 'yoga' ? 'Pose Yoga' : 'Set Selesai'}</span>
                   ${Number(log.totalVolume) > 0 ? `<span>•</span><span>Volume: <strong class="text-purple-600 dark:text-purple-400">${Number(log.totalVolume).toLocaleString('id-ID')} kg</strong></span>` : ''}
                 </div>
 
@@ -2834,7 +3139,7 @@ function formatDateString(val) {
       const select = document.getElementById('chart-exercise-select');
       const uniqueNames = new Set();
       workoutLogs.forEach(log => {
-        if (log.type === 'tabata') return;
+        if (log.type === 'tabata' || log.type === 'yoga') return;
         (log.exercises || []).forEach(ex => {
           if (ex.name) uniqueNames.add(ex.name);
         });
@@ -2993,6 +3298,7 @@ function formatDateString(val) {
         exportedAt: new Date().toISOString(),
         programs,
         tabataPrograms,
+        yogaPrograms,
         workoutLogs
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -3021,6 +3327,10 @@ function formatDateString(val) {
           if (Array.isArray(parsed.tabataPrograms)) {
             tabataPrograms = parsed.tabataPrograms;
             saveTabataProgramsLocal();
+          }
+          if (Array.isArray(parsed.yogaPrograms)) {
+            yogaPrograms = parsed.yogaPrograms;
+            saveYogaProgramsLocal();
           }
           if (Array.isArray(parsed.workoutLogs)) {
             workoutLogs = parsed.workoutLogs;
@@ -3066,7 +3376,7 @@ function formatDateString(val) {
 
     function switchAiMode(mode) {
       currentAiMode = mode;
-      ['program', 'tabata', 'evaluate'].forEach(m => {
+      ['program', 'tabata', 'yoga', 'evaluate'].forEach(m => {
         const btn = document.getElementById(`ai-mode-btn-${m}`);
         if (m === mode) {
           btn.className = 'py-2.5 px-3 rounded-xl border text-xs font-bold transition bg-indigo-600/15 border-indigo-500 text-indigo-600 dark:text-indigo-300';
@@ -3085,6 +3395,9 @@ function formatDateString(val) {
       } else if (mode === 'tabata') {
         label.textContent = 'Jelaskan fokus Tabata dan jumlah menit yang diinginkan:';
         textarea.value = 'Buatkan program Tabata 8 menit untuk membakar lemak dan melatih kardio + core tanpa alat (bodyweight), gerakan berbeda di tiap menit.';
+      } else if (mode === 'yoga') {
+        label.textContent = 'Jelaskan fokus Yoga (misal: Active Recovery setelah angkat beban, Kundalini pagi, atau relaksasi) dan durasinya:';
+        textarea.value = 'Buatkan program Yoga Active Recovery 7 menit untuk melemaskan otot kaki, pinggul, dan punggung bawah setelah latihan beban.';
       } else {
         label.textContent = 'Pertanyaan tambahan untuk evaluasi riwayat latihan Anda:';
         textarea.value = 'Analisis riwayat latihan terakhir saya, berikan saran kenaikan beban (progressive overload) yang aman, dan apakah saya perlu istirahat tambahan.';
@@ -3220,6 +3533,57 @@ Permintaan user: ${userPrompt}`;
           `;
           showToast('Program Tabata AI berhasil disimpan!', 'success');
           if (activeTab === 'tools') renderTabataProgramsList();
+          if (activeTab === 'yoga') initYogaTab();
+
+        } else if (currentAiMode === 'yoga') {
+          const validPoseIds = Object.keys(YOGA_POSES).join(', ');
+          const yogaPrompt = `Kamu adalah instruktur Yoga & Kundalini profesional. Buatkan program Yoga dalam format JSON MURNI tanpa markdown backticks, tanpa teks tambahan.
+Gunakan HANYA poseId dari daftar valid ini: ${validPoseIds}.
+Struktur JSON wajib persis seperti ini:
+{
+  "name": "Nama Program Yoga",
+  "category": "Active Recovery",
+  "steps": [
+    { "poseId": "cat_cow", "duration": 60 },
+    { "poseId": "down_dog", "duration": 60 },
+    { "poseId": "savasana", "duration": 90 }
+  ]
+}
+Permintaan user: ${userPrompt}`;
+
+          const rawText = await callGeminiBackend(yogaPrompt);
+          const cleanJson = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+          const parsed = JSON.parse(cleanJson);
+
+          const cleanSteps = (Array.isArray(parsed.steps) ? parsed.steps : [])
+            .filter(st => YOGA_POSES[st.poseId])
+            .map(st => ({ poseId: st.poseId, duration: Math.max(20, Number(st.duration) || 60) }));
+
+          const newYoga = {
+            id: 'yoga-ai-' + Date.now(),
+            name: parsed.name || 'Yoga AI Custom',
+            category: parsed.category || 'Active Recovery',
+            steps: cleanSteps.length > 0 ? cleanSteps : [
+              { poseId: 'cat_cow', duration: 60 },
+              { poseId: 'child_pose', duration: 60 },
+              { poseId: 'savasana', duration: 90 }
+            ]
+          };
+
+          yogaPrograms.unshift(newYoga);
+          saveYogaProgramsLocal();
+          if (gasUrl) await pushToGoogleSheets({ action: 'syncYogaPrograms', yogaPrograms: yogaPrograms });
+
+          activeYogaFlowId = newYoga.id;
+          activeYogaStepIndex = 0;
+
+          resultBox.classList.remove('hidden');
+          resultBox.innerHTML = `
+            <p class="font-bold text-teal-600 dark:text-teal-400">Program Yoga "${escapeHtml(newYoga.name)}" berhasil dibuat &amp; disimpan!</p>
+            <p class="text-xs">Kategori: ${escapeHtml(newYoga.category)} • ${newYoga.steps.length} gerakan. Silakan buka tab Yoga untuk memulainya.</p>
+          `;
+          showToast('Program Yoga AI berhasil disimpan!', 'success');
+          if (activeTab === 'yoga') initYogaTab();
 
         } else {
           const recentLogsSummary = workoutLogs.slice(0, 10).map(l => ({
@@ -3295,6 +3659,13 @@ Pertanyaan user: ${userPrompt}`;
             saveTabataProgramsLocal();
           } else {
             await pushToGoogleSheets({ action: 'syncTabataPrograms', tabataPrograms: tabataPrograms });
+          }
+
+          if (Array.isArray(result.yogaPrograms) && result.yogaPrograms.length > 0) {
+            yogaPrograms = result.yogaPrograms;
+            saveYogaProgramsLocal();
+          } else if (yogaPrograms.length > 0) {
+            await pushToGoogleSheets({ action: 'syncYogaPrograms', yogaPrograms: yogaPrograms });
           }
 
           if (activeTab === 'today') renderTodayView();
@@ -3423,6 +3794,713 @@ Pertanyaan user: ${userPrompt}`;
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
     }
+
+
+    // =====================================================================
+    // YOGA & KUNDALINI MODULE (ANIMATED SVG + GUIDED TIMER)
+    // =====================================================================
+    const YOGA_POSES = {
+      spinal_flex: {
+        id: 'spinal_flex',
+        name: 'Spinal Flex (Sufi Rock)',
+        subtitle: 'Kundalini Kriya • Tulang Belakang',
+        category: 'Kundalini',
+        duration: 60,
+        breath: 'Tarik napas (Sat) dorong dada maju • Embuskan (Nam) lengkungkan punggung',
+        desc: 'Duduk bersila nyaman, pegang tulang kering atau lutut. Tarik napas sambil mendorong dada ke depan, lalu embuskan sambil melengkungkan punggung ke belakang. Jaga dagu tetap sejajar lantai.',
+        benefit: 'Manfaat: Melenturkan 26 ruas tulang belakang dan melancarkan energi pagi.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-teal-500/15 yoga-halo" />
+          <line x1="35" y1="142" x2="185" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <path d="M74 138 Q110 128 146 138" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          <g class="anim-spinal">
+            <path d="M110 132 Q116 105 112 80" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <circle cx="113" cy="60" r="13" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+            <path d="M112 90 L94 128" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" class="text-teal-400" />
+          </g>
+        </svg>`
+      },
+      cat_cow: {
+        id: 'cat_cow',
+        name: 'Cat-Cow (Marjaryasana)',
+        subtitle: 'Kundalini & Hatha • Mobilitas Punggung',
+        category: 'Asana',
+        duration: 60,
+        breath: 'Tarik napas: lengkung ke bawah (Cow) • Embuskan: dorong punggung ke atas (Cat)',
+        desc: 'Posisi merangkak dengan pergelangan tangan tepat di bawah bahu dan lutut di bawah pinggul. Gerakkan tulang belakang naik-turun secara ritmis mengikuti tarikan dan embusan napas.',
+        benefit: 'Manfaat: Meredakan kaku punggung bawah, leher, dan bahu.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-emerald-500/15 yoga-halo" />
+          <line x1="30" y1="142" x2="190" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <line x1="72" y1="98" x2="72" y2="140" stroke="currentColor" stroke-width="7" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          <line x1="145" y1="100" x2="145" y2="140" stroke="currentColor" stroke-width="7" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          <line x1="145" y1="138" x2="164" y2="138" stroke="currentColor" stroke-width="6" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          <g class="anim-catcow">
+            <path d="M72 98 Q108 74 145 100" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <circle cx="58" cy="88" r="12" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          </g>
+        </svg>`
+      },
+      breath_of_fire: {
+        id: 'breath_of_fire',
+        name: 'Breath of Fire (Agni)',
+        subtitle: 'Kundalini Pranayama • Pompa Perut',
+        category: 'Pranayama',
+        duration: 45,
+        breath: 'Napas cepat & ritmis lewat hidung (pompa pusar ke dalam saat embus)',
+        desc: 'Duduk tegak bersila, tangan di lutut (Gyan Mudra). Tarik dan embuskan napas dengan cepat serta seimbang melalui hidung sambil memompa otot perut secara ritmis.',
+        benefit: 'Manfaat: Meningkatkan fokus, kapasitas paru-paru, dan energi tubuh.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="58" fill="currentColor" class="text-amber-500/20 yoga-halo" />
+          <line x1="35" y1="142" x2="185" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <path d="M72 138 Q110 128 148 138" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="text-amber-500 dark:text-amber-400" />
+          <line x1="110" y1="74" x2="110" y2="132" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+          <ellipse cx="110" cy="108" rx="11" ry="14" fill="currentColor" class="text-amber-400/80 anim-fire" />
+          <circle cx="110" cy="54" r="13" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          <path d="M104 82 L78 128 M116 82 L142 128" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" class="text-teal-400" />
+        </svg>`
+      },
+      ego_eradicator: {
+        id: 'ego_eradicator',
+        name: 'Ego Eradicator',
+        subtitle: 'Kundalini Kriya • Lengan 60°',
+        category: 'Kundalini',
+        duration: 60,
+        breath: 'Napas Api (Breath of Fire) selama lengan terangkat • Tutup dengan tarik napas tahan',
+        desc: 'Duduk bersila, angkat kedua lengan membentuk sudut 60° ke atas. Tekuk jari ke bantalan telapak tangan dan arahkan ibu jari saling menunjuk ke langit-langit. Pertahankan bahu tetap rileks.',
+        benefit: 'Manfaat: Membuka rongga dada, melatih daya tahan bahu, dan menjernihkan pikiran.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-indigo-500/20 yoga-halo" />
+          <line x1="35" y1="142" x2="185" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <path d="M74 138 Q110 128 146 138" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          <line x1="110" y1="78" x2="110" y2="132" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+          <circle cx="110" cy="58" r="12" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          <g class="anim-ego">
+            <path d="M104 84 L62 42 M116 84 L158 42" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" class="text-indigo-400" />
+            <circle cx="62" cy="40" r="4.5" fill="currentColor" class="text-amber-400" />
+            <circle cx="158" cy="40" r="4.5" fill="currentColor" class="text-amber-400" />
+          </g>
+        </svg>`
+      },
+      cobra: {
+        id: 'cobra',
+        name: 'Cobra Pose (Bhujangasana)',
+        subtitle: 'Asana • Peregangan Dada & Perut',
+        category: 'Asana',
+        duration: 45,
+        breath: 'Tarik napas saat mengangkat dada • Napas panjang & tenang saat menahan',
+        desc: 'Tengkurap dengan telapak tangan di samping dada, siku rapat ke tubuh. Dorong perlahan untuk mengangkat dada dari matras sementara pinggul tetap menempel di lantai.',
+        benefit: 'Manfaat: Memperkuat punggung bawah dan membuka otot dada setelah latihan push/bench.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-teal-500/15 yoga-halo" />
+          <line x1="25" y1="142" x2="195" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <line x1="100" y1="134" x2="180" y2="136" stroke="currentColor" stroke-width="9" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          <g class="anim-cobra">
+            <path d="M102 134 Q78 124 68 90" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <line x1="72" y1="98" x2="72" y2="138" stroke="currentColor" stroke-width="6" stroke-linecap="round" class="text-teal-400" />
+            <circle cx="64" cy="74" r="12" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          </g>
+        </svg>`
+      },
+      down_dog: {
+        id: 'down_dog',
+        name: 'Downward Dog (Adho Mukha)',
+        subtitle: 'Asana • Peregangan Seluruh Tubuh',
+        category: 'Asana',
+        duration: 60,
+        breath: 'Napas dalam dan stabil • Tekan tumit perlahan ke arah matras',
+        desc: 'Dari posisi merangkak, angkat pinggul tinggi ke belakang membentuk huruf V terbalik. Luruskan punggung, tekan telapak tangan ke matras, dan biarkan kepala rileks di antara lengan.',
+        benefit: 'Manfaat: Meregangkan hamstring, betis, bahu, dan memanjangkan tulang belakang.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-sky-500/15 yoga-halo" />
+          <line x1="25" y1="142" x2="195" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <g class="anim-downdog">
+            <line x1="56" y1="138" x2="112" y2="56" stroke="currentColor" stroke-width="9" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <line x1="112" y1="56" x2="164" y2="138" stroke="currentColor" stroke-width="9" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+            <circle cx="84" cy="88" r="11" fill="currentColor" class="text-emerald-400" />
+          </g>
+        </svg>`
+      },
+      child_pose: {
+        id: 'child_pose',
+        name: "Child's Pose (Balasana)",
+        subtitle: 'Asana Pemulihan • Relaksasi Punggung',
+        category: 'Pemulihan',
+        duration: 60,
+        breath: 'Tarik napas ke arah punggung bawah • Embuskan lepaskan ketegangan bahu',
+        desc: 'Duduk di atas tumit, rentangkan lutut selebar matras, lalu bungkukkan badan ke depan hingga dahi menyentuh matras dengan kedua lengan lurus ke depan.',
+        benefit: 'Manfaat: Menenangkan sistem saraf, mengistirahatkan pinggang, dan menurunkan detak jantung.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-teal-500/15 yoga-halo" />
+          <line x1="25" y1="142" x2="195" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <g class="anim-child">
+            <path d="M162 134 L132 134 Q108 106 78 124" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <line x1="78" y1="130" x2="42" y2="136" stroke="currentColor" stroke-width="6" stroke-linecap="round" class="text-teal-400" />
+            <circle cx="68" cy="128" r="11" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          </g>
+        </svg>`
+      },
+      savasana: {
+        id: 'savasana',
+        name: 'Savasana & Meditasi Sat Nam',
+        subtitle: 'Relaksasi Penutup • Stabilisasi Napas',
+        category: 'Relaksasi',
+        duration: 90,
+        breath: 'Tarik napas 4 detik (Sat) • Embuskan 4 detik (Nam)',
+        desc: 'Berbaring telentang dengan kaki sedikit terbuka dan telapak tangan menghadap ke atas. Pejamkan mata, lemaskan seluruh otot dari ujung kaki hingga wajah.',
+        benefit: 'Manfaat: Memaksimalkan pemulihan otot, menurunkan kortisol, dan menstabilkan detak jantung.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="58" fill="currentColor" class="text-indigo-500/15 yoga-halo" />
+          <line x1="25" y1="142" x2="195" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <g class="anim-savasana">
+            <circle cx="52" cy="126" r="11" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+            <line x1="65" y1="130" x2="132" y2="132" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <line x1="134" y1="132" x2="184" y2="135" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          </g>
+        </svg>`
+      }
+    };
+
+    function getDefaultYogaPrograms() {
+      return [
+        {
+          id: 'kundalini_morning',
+          name: 'Kundalini Morning Kriya',
+          category: 'Kundalini',
+          steps: [
+            { poseId: 'spinal_flex', duration: 60 },
+            { poseId: 'cat_cow', duration: 60 },
+            { poseId: 'breath_of_fire', duration: 45 },
+            { poseId: 'ego_eradicator', duration: 60 },
+            { poseId: 'savasana', duration: 90 }
+          ]
+        },
+        {
+          id: 'active_recovery_full',
+          name: 'Active Recovery: Full Body',
+          category: 'Active Recovery',
+          steps: [
+            { poseId: 'cat_cow', duration: 60 },
+            { poseId: 'down_dog', duration: 60 },
+            { poseId: 'cobra', duration: 45 },
+            { poseId: 'child_pose', duration: 60 },
+            { poseId: 'savasana', duration: 90 }
+          ]
+        },
+        {
+          id: 'active_recovery_upper',
+          name: 'Active Recovery: Bahu & Punggung',
+          category: 'Active Recovery',
+          steps: [
+            { poseId: 'spinal_flex', duration: 60 },
+            { poseId: 'cat_cow', duration: 60 },
+            { poseId: 'cobra', duration: 45 },
+            { poseId: 'child_pose', duration: 60 },
+            { poseId: 'savasana', duration: 60 }
+          ]
+        },
+        {
+          id: 'active_recovery_lower',
+          name: 'Active Recovery: Pinggul & Kaki',
+          category: 'Active Recovery',
+          steps: [
+            { poseId: 'down_dog', duration: 60 },
+            { poseId: 'cat_cow', duration: 60 },
+            { poseId: 'child_pose', duration: 75 },
+            { poseId: 'savasana', duration: 90 }
+          ]
+        },
+        {
+          id: 'stress_relief',
+          name: 'Deep Stress Relief & Napas',
+          category: 'Relaksasi',
+          steps: [
+            { poseId: 'spinal_flex', duration: 60 },
+            { poseId: 'child_pose', duration: 60 },
+            { poseId: 'savasana', duration: 120 }
+          ]
+        }
+      ];
+    }
+
+    function saveYogaProgramsLocal() {
+      localStorage.setItem(STORAGE_KEYS.YOGA_PROGRAMS, JSON.stringify(yogaPrograms));
+    }
+
+    let activeYogaFlowId = 'kundalini_morning';
+    let activeYogaStepIndex = 0;
+    let yogaRemainingSeconds = 60;
+    let yogaTimerInterval = null;
+    let isYogaRunning = false;
+    let yogaPreviewPoseId = null;
+    let editorYogaStepsTemp = [];
+
+    function initYogaTab() {
+      if (!yogaPrograms.some(f => f.id === activeYogaFlowId) && yogaPrograms.length > 0) {
+        activeYogaFlowId = yogaPrograms[0].id;
+        activeYogaStepIndex = 0;
+      }
+      renderYogaFlowPills();
+      renderYogaProgramsGrid();
+      renderYogaPoseLibrary();
+      loadYogaStep(activeYogaStepIndex, false);
+      lucide.createIcons();
+    }
+
+    function renderYogaFlowPills() {
+      const container = document.getElementById('yoga-flow-pills');
+      if (!container) return;
+      container.innerHTML = yogaPrograms.map(flow => {
+        const isActive = flow.id === activeYogaFlowId;
+        const totalMin = Math.max(1, Math.round(flow.steps.reduce((s, st) => s + st.duration, 0) / 60));
+        return `
+          <button onclick="selectYogaFlow('${flow.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${isActive ? 'bg-teal-600 text-white border-teal-500 shadow' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-teal-500/50'}">
+            ${escapeHtml(flow.name)} (${totalMin}m)
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderYogaProgramsGrid() {
+      const grid = document.getElementById('yoga-programs-grid');
+      if (!grid) return;
+      if (yogaPrograms.length === 0) {
+        grid.innerHTML = '<p class="text-xs text-slate-500 col-span-full">Belum ada program yoga tersimpan. Buat manual atau gunakan AI Yoga.</p>';
+        return;
+      }
+      grid.innerHTML = yogaPrograms.map(flow => {
+        const isActive = flow.id === activeYogaFlowId;
+        const totalMin = Math.max(1, Math.round(flow.steps.reduce((s, st) => s + st.duration, 0) / 60));
+        const poseNames = flow.steps.map(st => YOGA_POSES[st.poseId]?.name.split(' (')[0] || st.poseId).join(' → ');
+        return `
+          <div class="bg-white dark:bg-slate-900/90 border ${isActive ? 'border-teal-500 ring-1 ring-teal-500/30' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/15 text-teal-600 dark:text-teal-300 border border-teal-500/25">${escapeHtml(flow.category || 'Yoga')}</span>
+                <span class="text-[11px] font-mono text-slate-400">${flow.steps.length} pose • ~${totalMin}m</span>
+              </div>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">${escapeHtml(flow.name)}</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${escapeHtml(poseNames)}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <button onclick="selectYogaFlow('${flow.id}')" class="px-3 py-1.5 rounded-xl ${isActive ? 'bg-teal-600 text-white' : 'bg-teal-500/15 text-teal-700 dark:text-teal-300 hover:bg-teal-500/25'} text-xs font-bold transition">
+                ${isActive ? 'Sedang Aktif' : 'Pilih & Putar'}
+              </button>
+              <div class="flex items-center gap-1">
+                <button onclick="openYogaEditor('${flow.id}')" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Edit Program Yoga">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="deleteYogaProgram('${flow.id}')" class="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 transition" title="Hapus Program Yoga">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openYogaEditor(flowId = null) {
+      const modal = document.getElementById('yoga-editor-modal');
+      const existing = flowId ? yogaPrograms.find(y => y.id === flowId) : null;
+
+      document.getElementById('edit-yoga-id').value = existing ? existing.id : '';
+      document.getElementById('yoga-modal-title').textContent = existing ? 'Edit Program Yoga' : 'Buat Program Yoga';
+      document.getElementById('edit-yoga-name').value = existing ? existing.name : '';
+      document.getElementById('edit-yoga-tag').value = existing ? (existing.category || 'Active Recovery') : 'Active Recovery';
+
+      editorYogaStepsTemp = existing
+        ? existing.steps.map(st => ({ poseId: st.poseId, duration: st.duration }))
+        : [
+            { poseId: 'cat_cow', duration: 60 },
+            { poseId: 'child_pose', duration: 60 },
+            { poseId: 'savasana', duration: 90 }
+          ];
+
+      renderYogaEditorSteps();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeYogaEditor() {
+      const modal = document.getElementById('yoga-editor-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderYogaEditorSteps() {
+      const container = document.getElementById('yoga-editor-steps-list');
+      if (!container) return;
+      const poseOptions = Object.values(YOGA_POSES);
+      container.innerHTML = editorYogaStepsTemp.map((st, idx) => `
+        <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2">
+          <span class="text-xs font-mono font-bold text-slate-400 w-5 text-center">${idx + 1}</span>
+          <select onchange="updateYogaEditorStep(${idx}, 'poseId', this.value)" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200">
+            ${poseOptions.map(p => `<option value="${p.id}" ${p.id === st.poseId ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}
+          </select>
+          <div class="flex items-center gap-1">
+            <input type="number" min="15" max="600" value="${st.duration}" onchange="updateYogaEditorStep(${idx}, 'duration', this.value)" class="w-16 px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono font-bold text-center text-slate-900 dark:text-white" />
+            <span class="text-[11px] text-slate-400">dtk</span>
+          </div>
+          <button type="button" onclick="removeYogaEditorStep(${idx})" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/15 transition" title="Hapus Pose">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function addYogaStepRow() {
+      editorYogaStepsTemp.push({ poseId: 'cat_cow', duration: 60 });
+      renderYogaEditorSteps();
+    }
+
+    function updateYogaEditorStep(idx, field, val) {
+      if (!editorYogaStepsTemp[idx]) return;
+      if (field === 'duration') {
+        editorYogaStepsTemp[idx].duration = Math.max(15, Number(val) || 60);
+      } else {
+        editorYogaStepsTemp[idx].poseId = val;
+      }
+    }
+
+    function removeYogaEditorStep(idx) {
+      if (editorYogaStepsTemp.length <= 1) {
+        showToast('Minimal harus ada 1 pose dalam program yoga.', 'warning');
+        return;
+      }
+      editorYogaStepsTemp.splice(idx, 1);
+      renderYogaEditorSteps();
+    }
+
+    async function saveYogaProgramFromEditor() {
+      const id = document.getElementById('edit-yoga-id').value;
+      const name = document.getElementById('edit-yoga-name').value.trim();
+      const category = document.getElementById('edit-yoga-tag').value || 'Active Recovery';
+      if (!name) {
+        showToast('Nama program yoga tidak boleh kosong.', 'warning');
+        return;
+      }
+      const cleanSteps = editorYogaStepsTemp.filter(st => YOGA_POSES[st.poseId]);
+      if (cleanSteps.length === 0) return;
+
+      let targetId = id;
+      if (id) {
+        const idx = yogaPrograms.findIndex(y => y.id === id);
+        if (idx !== -1) yogaPrograms[idx] = { id, name, category, steps: cleanSteps };
+      } else {
+        targetId = 'yoga-' + Date.now();
+        yogaPrograms.unshift({ id: targetId, name, category, steps: cleanSteps });
+      }
+
+      saveYogaProgramsLocal();
+      closeYogaEditor();
+      activeYogaFlowId = targetId;
+      activeYogaStepIndex = 0;
+      initYogaTab();
+      showToast(`Program Yoga "${name}" disimpan!`, 'success');
+
+      if (gasUrl) {
+        await pushToGoogleSheets({ action: 'syncYogaPrograms', yogaPrograms: yogaPrograms });
+      }
+    }
+
+    async function deleteYogaProgram(flowId) {
+      if (yogaPrograms.length <= 1) {
+        showToast('Sisakan minimal 1 program yoga.', 'warning');
+        return;
+      }
+      yogaPrograms = yogaPrograms.filter(y => y.id !== flowId);
+      saveYogaProgramsLocal();
+      if (activeYogaFlowId === flowId) {
+        activeYogaFlowId = yogaPrograms[0].id;
+        activeYogaStepIndex = 0;
+      }
+      initYogaTab();
+      showToast('Program yoga dihapus.', 'info');
+      if (gasUrl) {
+        await pushToGoogleSheets({ action: 'syncYogaPrograms', yogaPrograms: yogaPrograms });
+      }
+    }
+
+    function selectYogaFlow(flowId) {
+      pauseYogaTimer();
+      activeYogaFlowId = flowId;
+      activeYogaStepIndex = 0;
+      yogaPreviewPoseId = null;
+      renderYogaFlowPills();
+      renderYogaProgramsGrid();
+      loadYogaStep(0, false);
+    }
+
+    function getActiveYogaFlow() {
+      return yogaPrograms.find(f => f.id === activeYogaFlowId) || yogaPrograms[0] || getDefaultYogaPrograms()[0];
+    }
+
+    function loadYogaStep(stepIdx, autoStart = false) {
+      const flow = getActiveYogaFlow();
+      if (stepIdx < 0) stepIdx = 0;
+      if (stepIdx >= flow.steps.length) stepIdx = flow.steps.length - 1;
+      activeYogaStepIndex = stepIdx;
+      yogaPreviewPoseId = null;
+
+      const step = flow.steps[stepIdx];
+      const pose = YOGA_POSES[step.poseId];
+      yogaRemainingSeconds = step.duration;
+
+      renderYogaStage(pose, `${flow.name}`, `Pose ${stepIdx + 1} / ${flow.steps.length}`, step.duration);
+      renderYogaFlowTimeline();
+      updateYogaTimerDisplay();
+
+      if (autoStart) startYogaTimer();
+    }
+
+    function previewYogaPose(poseId) {
+      pauseYogaTimer();
+      const pose = YOGA_POSES[poseId];
+      if (!pose) return;
+      yogaPreviewPoseId = poseId;
+      yogaRemainingSeconds = pose.duration;
+      renderYogaStage(pose, 'Mode Preview Pose', 'Latihan Tunggal', pose.duration);
+      updateYogaTimerDisplay();
+      const stage = document.getElementById('yoga-svg-stage');
+      if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderYogaStage(pose, flowLabel, counterLabel, totalSec) {
+      document.getElementById('yoga-stage-category').textContent = pose.category;
+      document.getElementById('yoga-step-counter').textContent = counterLabel;
+      document.getElementById('yoga-svg-stage').innerHTML = pose.svg;
+      document.getElementById('yoga-breath-cue').textContent = pose.breath;
+      document.getElementById('yoga-pose-title').textContent = pose.name;
+      document.getElementById('yoga-pose-subtitle').textContent = pose.subtitle;
+      document.getElementById('yoga-flow-name-label').textContent = flowLabel;
+      document.getElementById('yoga-pose-desc').textContent = pose.desc;
+      document.getElementById('yoga-pose-benefit').textContent = pose.benefit;
+      document.getElementById('yoga-progress-bar').style.width = '0%';
+    }
+
+    function renderYogaFlowTimeline() {
+      const container = document.getElementById('yoga-flow-timeline');
+      if (!container) return;
+      const flow = getActiveYogaFlow();
+      container.innerHTML = flow.steps.map((step, idx) => {
+        const pose = YOGA_POSES[step.poseId];
+        const isCurrent = idx === activeYogaStepIndex && !yogaPreviewPoseId;
+        const isDone = idx < activeYogaStepIndex && !yogaPreviewPoseId;
+        return `
+          <button onclick="jumpToYogaStep(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 ${
+            isCurrent
+              ? 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/50 font-bold'
+              : isDone
+                ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
+                : 'bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-teal-500/40'
+          }">
+            <span>${idx + 1}. ${escapeHtml(pose.name.split(' (')[0])}</span>
+            <span class="opacity-70 font-mono">${step.duration}s</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpToYogaStep(idx) {
+      pauseYogaTimer();
+      loadYogaStep(idx, false);
+    }
+
+    function updateYogaTimerDisplay() {
+      const clock = document.getElementById('yoga-timer-clock');
+      const bar = document.getElementById('yoga-progress-bar');
+      if (!clock || !bar) return;
+
+      const mins = String(Math.floor(yogaRemainingSeconds / 60)).padStart(2, '0');
+      const secs = String(yogaRemainingSeconds % 60).padStart(2, '0');
+      clock.textContent = `${mins}:${secs}`;
+
+      const flow = getActiveYogaFlow();
+      const totalDuration = yogaPreviewPoseId
+        ? (YOGA_POSES[yogaPreviewPoseId]?.duration || 60)
+        : (flow.steps[activeYogaStepIndex]?.duration || 60);
+      const pct = Math.min(100, Math.max(0, Math.round(((totalDuration - yogaRemainingSeconds) / totalDuration) * 100)));
+      bar.style.width = `${pct}%`;
+    }
+
+    function toggleYogaTimer() {
+      if (isYogaRunning) {
+        pauseYogaTimer();
+      } else {
+        startYogaTimer();
+      }
+    }
+
+    function startYogaTimer() {
+      if (isYogaRunning) return;
+      isYogaRunning = true;
+      updateYogaPlayBtn();
+      playBeep(523, 0.15);
+
+      yogaTimerInterval = setInterval(() => {
+        if (yogaRemainingSeconds > 1) {
+          yogaRemainingSeconds--;
+          updateYogaTimerDisplay();
+        } else {
+          yogaRemainingSeconds = 0;
+          updateYogaTimerDisplay();
+          playBeep(659, 0.2);
+
+          if (yogaPreviewPoseId) {
+            pauseYogaTimer();
+            showToast('Pose selesai!', 'success');
+            return;
+          }
+
+          const flow = getActiveYogaFlow();
+          if (activeYogaStepIndex + 1 < flow.steps.length) {
+            activeYogaStepIndex++;
+            const nextStep = flow.steps[activeYogaStepIndex];
+            const nextPose = YOGA_POSES[nextStep.poseId];
+            yogaRemainingSeconds = nextStep.duration;
+            renderYogaStage(nextPose, flow.name, `Pose ${activeYogaStepIndex + 1} / ${flow.steps.length}`, nextStep.duration);
+            renderYogaFlowTimeline();
+            updateYogaTimerDisplay();
+          } else {
+            pauseYogaTimer();
+            playBeep(784, 0.35);
+            showToast(`Sesi "${flow.name}" selesai! Klik Simpan ke Riwayat.`, 'success');
+          }
+        }
+      }, 1000);
+    }
+
+    function pauseYogaTimer() {
+      isYogaRunning = false;
+      if (yogaTimerInterval) {
+        clearInterval(yogaTimerInterval);
+        yogaTimerInterval = null;
+      }
+      updateYogaPlayBtn();
+    }
+
+    function updateYogaPlayBtn() {
+      const btn = document.getElementById('yoga-play-btn');
+      if (!btn) return;
+      if (isYogaRunning) {
+        btn.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i><span>Jeda</span>';
+      } else {
+        btn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i><span>Mulai Sesi</span>';
+      }
+      lucide.createIcons();
+    }
+
+    function prevYogaStep() {
+      pauseYogaTimer();
+      if (activeYogaStepIndex > 0) loadYogaStep(activeYogaStepIndex - 1, false);
+    }
+
+    function nextYogaStep() {
+      pauseYogaTimer();
+      const flow = getActiveYogaFlow();
+      if (activeYogaStepIndex + 1 < flow.steps.length) loadYogaStep(activeYogaStepIndex + 1, false);
+    }
+
+    function resetYogaFlow() {
+      pauseYogaTimer();
+      if (yogaPreviewPoseId) {
+        previewYogaPose(yogaPreviewPoseId);
+      } else {
+        loadYogaStep(activeYogaStepIndex, false);
+      }
+    }
+
+    function renderYogaPoseLibrary() {
+      const grid = document.getElementById('yoga-pose-library');
+      if (!grid) return;
+      grid.innerHTML = Object.values(YOGA_POSES).map(pose => `
+        <button onclick="previewYogaPose('${pose.id}')" class="text-left bg-white dark:bg-slate-900/90 hover:border-teal-500/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 shadow-sm transition group flex flex-col">
+          <div class="w-full aspect-[220/150] bg-slate-50 dark:bg-slate-950 rounded-xl p-2 mb-2.5 flex items-center justify-center overflow-hidden">
+            ${pose.svg}
+          </div>
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/15 text-teal-600 dark:text-teal-300">${escapeHtml(pose.category)}</span>
+            <span class="text-[10px] font-mono text-slate-400">${pose.duration}s</span>
+          </div>
+          <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-teal-500 transition line-clamp-1">${escapeHtml(pose.name)}</h4>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5">${escapeHtml(pose.breath)}</p>
+        </button>
+      `).join('');
+    }
+
+    async function saveCompletedYogaToLog() {
+      const flow = getActiveYogaFlow();
+      const newLog = {
+        id: 'yoga-log-' + Date.now(),
+        date: getTodayDateString(),
+        type: 'yoga',
+        programId: flow.id,
+        programName: 'Yoga & Kundalini',
+        variationId: flow.id,
+        variationName: flow.name,
+        totalSetsCompleted: flow.steps.length,
+        totalVolume: 0,
+        exercises: flow.steps.map((st, idx) => {
+          const pose = YOGA_POSES[st.poseId];
+          return {
+            name: `${idx + 1}. ${pose.name}`,
+            setsCompleted: 1,
+            totalTargetSets: 1,
+            setsDetail: [{ set: idx + 1, reps: st.duration + 's', weight: 0 }]
+          };
+        })
+      };
+
+      workoutLogs.unshift(newLog);
+      saveLogsLocal();
+      showToast(`Sesi Yoga "${flow.name}" disimpan ke Riwayat!`, 'success');
+
+      if (gasUrl) {
+        await pushToGoogleSheets({ action: 'addLog', data: newLog });
+      }
+      switchTab('history');
+    }
+
+    function openCalculatorModal() {
+      const modal = document.getElementById('calculator-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      calculatePlates();
+      calculate1RM();
+      lucide.createIcons();
+    }
+
+    function closeCalculatorModal() {
+      const modal = document.getElementById('calculator-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleHeaderSettingsMenu(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById('header-settings-menu');
+      if (!menu) return;
+      menu.classList.toggle('hidden');
+      lucide.createIcons();
+    }
+
+    function closeHeaderSettingsMenu() {
+      const menu = document.getElementById('header-settings-menu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('header-settings-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        closeHeaderSettingsMenu();
+      }
+    });
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
