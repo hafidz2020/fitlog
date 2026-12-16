@@ -1326,6 +1326,16 @@ function formatDateString(val) {
     function lbsToKg(lbs) {
       return Math.round((Number(lbs) || 0) * 0.453592 * 10) / 10;
     }
+    function normalizeTubeBands(bands, fallbackLbs = 20) {
+      if (Array.isArray(bands) && bands.length > 0) {
+        return [...new Set(bands.map(Number).filter(n => TUBE_LEVELS.includes(n)))].sort((a, b) => a - b);
+      }
+      const fb = Number(fallbackLbs) || 20;
+      return TUBE_LEVELS.includes(fb) ? [fb] : [20];
+    }
+    function sumTubeBands(bands) {
+      return (bands || []).reduce((acc, b) => acc + (Number(b) || 0), 0);
+    }
 
     const STORAGE_KEYS = {
       PROGRAMS: 'fitlog_programs_v3',
@@ -1737,7 +1747,8 @@ function formatDateString(val) {
           const suggestedWeight = lastStats && lastStats.weight > 0 ? lastStats.weight : (Number(ex.weight) || 0);
 
           const isTube = ex.unit === 'tube';
-          const defaultTubeLbs = Number(ex.tubeLbs) || 20;
+          const defaultBands = isTube ? normalizeTubeBands(ex.tubeBands, ex.tubeLbs || 20) : [];
+          const defaultTubeLbs = isTube ? sumTubeBands(defaultBands) : 0;
           return {
             exerciseId: ex.id,
             name: ex.name,
@@ -1749,6 +1760,7 @@ function formatDateString(val) {
               targetWeight: isTube ? lbsToKg(defaultTubeLbs) : (Number(ex.weight) || 0),
               actualReps: Number(ex.reps) || 5,
               actualWeight: isTube ? lbsToKg(defaultTubeLbs) : suggestedWeight,
+              tubeBands: isTube ? [...defaultBands] : [],
               tubeLbs: isTube ? defaultTubeLbs : 0,
               completed: false
             }))
@@ -1924,9 +1936,17 @@ function formatDateString(val) {
                   </div>
                 </div>
                 ${ex.unit === 'tube' ? `
-                  <select onchange="updateSetTubeLbs(${exIdx}, ${setIdx}, this.value)" class="w-full px-1.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/30 text-xs sm:text-sm font-bold text-purple-700 dark:text-purple-300 text-center focus:outline-none focus:border-purple-500">
-                    ${TUBE_LEVELS.map(lbs => `<option value="${lbs}" ${(Number(s.tubeLbs) || 20) === lbs ? 'selected' : ''}>${lbs} lbs</option>`).join('')}
-                  </select>
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap gap-1 justify-center">
+                      ${TUBE_LEVELS.map(lbs => {
+                        const bands = normalizeTubeBands(s.tubeBands, s.tubeLbs || 20);
+                        const active = bands.includes(lbs);
+                        return `<button type="button" onclick="toggleSetTubeBand(${exIdx}, ${setIdx}, ${lbs})" class="px-1.5 py-0.5 rounded text-[10px] font-bold border transition ${active ? 'bg-purple-600 text-white border-purple-500' : 'bg-white dark:bg-slate-900 text-slate-500 border-slate-300 dark:border-slate-700'}">${lbs}</button>`;
+                      }).join('')}
+                      <button type="button" onclick="toggleAllSetTubeBands(${exIdx}, ${setIdx})" class="px-1.5 py-0.5 rounded text-[10px] font-bold border border-purple-500/40 bg-purple-500/15 text-purple-600 dark:text-purple-300">All</button>
+                    </div>
+                    <div class="text-[10px] font-extrabold text-center text-purple-600 dark:text-purple-300">${sumTubeBands(normalizeTubeBands(s.tubeBands, s.tubeLbs || 20))} lbs (~${s.actualWeight} kg)</div>
+                  </div>
                 ` : `
                   <input type="number" step="0.5" min="0" value="${s.actualWeight}"
                     onchange="updateSetActualValue(${exIdx}, ${setIdx}, 'actualWeight', this.value)"
@@ -2143,9 +2163,17 @@ function formatDateString(val) {
               <button type="button" onclick="toggleFreestyleUnit(${idx})" class="text-[10px] font-bold text-purple-600 dark:text-purple-400 hover:underline">${isTube ? 'Ganti kg' : 'Pakai Tube'}</button>
             </div>
             ${isTube ? `
-              <select onchange="freestyleExercises[${idx}].tubeLbs = Number(this.value)" class="w-full px-2 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/40 text-xs font-bold text-center text-purple-700 dark:text-purple-300">
-                ${TUBE_LEVELS.map(lbs => `<option value="${lbs}" ${curLbs === lbs ? 'selected' : ''}>${lbs} lbs (~${lbsToKg(lbs)} kg)</option>`).join('')}
-              </select>
+              <div class="space-y-1 pt-0.5">
+                <div class="flex flex-wrap gap-1">
+                  ${TUBE_LEVELS.map(lbs => {
+                    const bands = normalizeTubeBands(item.tubeBands, item.tubeLbs || 20);
+                    const active = bands.includes(lbs);
+                    return `<button type="button" onclick="toggleFreestyleTubeBand(${idx}, ${lbs})" class="px-1.5 py-0.5 rounded text-[10px] font-bold border transition ${active ? 'bg-purple-600 text-white border-purple-500' : 'bg-white dark:bg-slate-950 text-slate-500 border-slate-300 dark:border-slate-700'}">${lbs}</button>`;
+                  }).join('')}
+                  <button type="button" onclick="toggleAllFreestyleTubeBands(${idx})" class="px-1.5 py-0.5 rounded text-[10px] font-bold border border-purple-500/40 bg-purple-500/15 text-purple-600 dark:text-purple-300">All</button>
+                </div>
+                <div class="text-[10px] font-extrabold text-purple-600 dark:text-purple-300">${sumTubeBands(normalizeTubeBands(item.tubeBands, item.tubeLbs || 20))} lbs (~${lbsToKg(sumTubeBands(normalizeTubeBands(item.tubeBands, item.tubeLbs || 20)))} kg)</div>
+              </div>
             ` : `
               <input type="number" min="0" step="0.5" value="${item.weight}" onchange="freestyleExercises[${idx}].weight = Number(this.value)" class="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-bold text-center text-slate-900 dark:text-white" />
             `}
@@ -2197,12 +2225,13 @@ function formatDateString(val) {
         const sCount = Number(e.sets) || 1;
         const rCount = Number(e.reps) || 1;
         const isTube = e.unit === 'tube';
-        const lbsVal = Number(e.tubeLbs) || 20;
+        const bands = isTube ? normalizeTubeBands(e.tubeBands, e.tubeLbs || 20) : [];
+        const lbsVal = isTube ? sumTubeBands(bands) : 0;
         const wVal = isTube ? lbsToKg(lbsVal) : (Number(e.weight) || 0);
         totalSets += sCount;
         totalVolume += Math.round(sCount * rCount * wVal);
         return {
-          name: isTube ? `${e.name.trim()} (Tube ${lbsVal} lbs)` : e.name.trim(),
+          name: isTube ? `${e.name.trim()} (Tube ${lbsVal} lbs: ${bands.join('+')})` : e.name.trim(),
           setsCompleted: sCount,
           totalTargetSets: sCount,
           setsDetail: Array.from({ length: sCount }, (_, i) => ({ set: i + 1, reps: rCount, weight: wVal }))
@@ -2528,10 +2557,17 @@ function formatDateString(val) {
                     <button type="button" onclick="toggleEditorExerciseUnit(${vIdx}, ${exIdx})" class="font-bold text-purple-600 dark:text-purple-400 hover:underline">${ex.unit === 'tube' ? 'kg' : 'Tube'}</button>
                   </div>
                   ${ex.unit === 'tube' ? `
-                    <select onchange="editorVariationsTemp[${vIdx}].exercises[${exIdx}].tubeLbs = Number(this.value); editorVariationsTemp[${vIdx}].exercises[${exIdx}].weight = lbsToKg(this.value);"
-                      class="w-full px-1.5 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/40 text-xs text-purple-700 dark:text-purple-300 text-center font-bold">
-                      ${TUBE_LEVELS.map(lbs => `<option value="${lbs}" ${(Number(ex.tubeLbs) || 20) === lbs ? 'selected' : ''}>${lbs} lbs</option>`).join('')}
-                    </select>
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap gap-1 justify-center">
+                        ${TUBE_LEVELS.map(lbs => {
+                          const bands = normalizeTubeBands(ex.tubeBands, ex.tubeLbs || 20);
+                          const active = bands.includes(lbs);
+                          return `<button type="button" onclick="toggleEditorTubeBand(${vIdx}, ${exIdx}, ${lbs})" class="px-1 py-0.5 rounded text-[9px] font-bold border transition ${active ? 'bg-purple-600 text-white border-purple-500' : 'bg-slate-100 dark:bg-slate-950 text-slate-500 border-slate-300 dark:border-slate-700'}">${lbs}</button>`;
+                        }).join('')}
+                        <button type="button" onclick="toggleAllEditorTubeBands(${vIdx}, ${exIdx})" class="px-1 py-0.5 rounded text-[9px] font-bold border border-purple-500/40 bg-purple-500/15 text-purple-600 dark:text-purple-300">All</button>
+                      </div>
+                      <div class="text-[10px] font-bold text-center text-purple-600 dark:text-purple-300">${sumTubeBands(normalizeTubeBands(ex.tubeBands, ex.tubeLbs || 20))} lbs</div>
+                    </div>
                   ` : `
                     <input type="number" min="0" step="0.5" value="${ex.weight}" onchange="editorVariationsTemp[${vIdx}].exercises[${exIdx}].weight = Number(this.value)"
                       class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white text-center font-bold" />
@@ -4929,14 +4965,87 @@ Pertanyaan user: ${userPrompt}`;
       renderTodayView();
     }
 
-    function updateSetTubeLbs(exIdx, setIdx, lbsVal) {
+    function toggleSetTubeBand(exIdx, setIdx, lbsVal) {
       if (!todaySessionState || !todaySessionState.exercises[exIdx]) return;
       const s = todaySessionState.exercises[exIdx].sets[setIdx];
       if (!s) return;
-      s.tubeLbs = Number(lbsVal) || 20;
+      let bands = normalizeTubeBands(s.tubeBands, s.tubeLbs || 20);
+      if (bands.includes(lbsVal)) {
+        if (bands.length > 1) bands = bands.filter(b => b !== lbsVal);
+      } else {
+        bands.push(lbsVal);
+        bands.sort((a, b) => a - b);
+      }
+      s.tubeBands = bands;
+      s.tubeLbs = sumTubeBands(bands);
       s.actualWeight = lbsToKg(s.tubeLbs);
       saveTodaySessionLocal();
       renderTodayView();
+    }
+
+    function toggleAllSetTubeBands(exIdx, setIdx) {
+      if (!todaySessionState || !todaySessionState.exercises[exIdx]) return;
+      const s = todaySessionState.exercises[exIdx].sets[setIdx];
+      if (!s) return;
+      const cur = normalizeTubeBands(s.tubeBands, s.tubeLbs || 20);
+      const bands = cur.length === TUBE_LEVELS.length ? [20] : [...TUBE_LEVELS];
+      s.tubeBands = bands;
+      s.tubeLbs = sumTubeBands(bands);
+      s.actualWeight = lbsToKg(s.tubeLbs);
+      saveTodaySessionLocal();
+      renderTodayView();
+    }
+
+    function toggleFreestyleTubeBand(idx, lbsVal) {
+      const item = freestyleExercises[idx];
+      if (!item) return;
+      let bands = normalizeTubeBands(item.tubeBands, item.tubeLbs || 20);
+      if (bands.includes(lbsVal)) {
+        if (bands.length > 1) bands = bands.filter(b => b !== lbsVal);
+      } else {
+        bands.push(lbsVal);
+        bands.sort((a, b) => a - b);
+      }
+      item.tubeBands = bands;
+      item.tubeLbs = sumTubeBands(bands);
+      renderFreestyleList();
+    }
+
+    function toggleAllFreestyleTubeBands(idx) {
+      const item = freestyleExercises[idx];
+      if (!item) return;
+      const cur = normalizeTubeBands(item.tubeBands, item.tubeLbs || 20);
+      const bands = cur.length === TUBE_LEVELS.length ? [20] : [...TUBE_LEVELS];
+      item.tubeBands = bands;
+      item.tubeLbs = sumTubeBands(bands);
+      renderFreestyleList();
+    }
+
+    function toggleEditorTubeBand(vIdx, exIdx, lbsVal) {
+      const ex = editorVariationsTemp[vIdx]?.exercises[exIdx];
+      if (!ex) return;
+      let bands = normalizeTubeBands(ex.tubeBands, ex.tubeLbs || 20);
+      if (bands.includes(lbsVal)) {
+        if (bands.length > 1) bands = bands.filter(b => b !== lbsVal);
+      } else {
+        bands.push(lbsVal);
+        bands.sort((a, b) => a - b);
+      }
+      ex.tubeBands = bands;
+      ex.tubeLbs = sumTubeBands(bands);
+      ex.weight = lbsToKg(ex.tubeLbs);
+      renderEditorVariations();
+    }
+
+    function toggleAllEditorTubeBands(vIdx, exIdx) {
+      const ex = editorVariationsTemp[vIdx]?.exercises[exIdx];
+      if (!ex) return;
+      const cur = normalizeTubeBands(ex.tubeBands, ex.tubeLbs || 20);
+      const bands = cur.length === TUBE_LEVELS.length ? [20] : [...TUBE_LEVELS];
+      ex.tubeBands = bands;
+      ex.tubeLbs = sumTubeBands(bands);
+      ex.weight = lbsToKg(ex.tubeLbs);
+      renderEditorVariations();
     }
 
     function toggleEditorExerciseUnit(vIdx, exIdx) {
