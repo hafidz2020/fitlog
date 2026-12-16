@@ -126,6 +126,31 @@
     .anim-ego { transform-origin: 110px 90px; animation: yogaEgoArms 0.6s ease-in-out infinite; }
     .anim-child { transform-origin: 110px 125px; animation: yogaChildBreathe 4.5s ease-in-out infinite; }
     .anim-savasana { transform-origin: 110px 125px; animation: yogaSavasanaFloat 5s ease-in-out infinite; }
+
+    @keyframes yogaTwist { 0%, 100% { transform: scaleX(1) rotate(-5deg); } 50% { transform: scaleX(0.86) rotate(5deg); } }
+    @keyframes yogaSufi { 0%, 100% { transform: translate(0px, 0px); } 25% { transform: translate(7px, 2px); } 50% { transform: translate(0px, -4px); } 75% { transform: translate(-7px, 2px); } }
+    @keyframes yogaShrug { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-7px); } }
+    @keyframes yogaFrog { 0%, 100% { transform: translateY(6px) scaleY(0.92); } 50% { transform: translateY(-10px) scaleY(1.06); } }
+    @keyframes yogaStretch { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes yogaLegLift { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-55deg); } }
+    @keyframes yogaArcher { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(4px); } }
+    @keyframes yogaSatKriya { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.04) translateY(-2px); } }
+    @keyframes yogaNostril { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+    @keyframes yogaFold { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(10deg); } }
+    @keyframes yogaBow { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+    @keyframes yogaBridge { 0%, 100% { transform: translateY(5px); } 50% { transform: translateY(-7px); } }
+    .anim-twist { transform-origin: 110px 100px; animation: yogaTwist 2.2s ease-in-out infinite; }
+    .anim-sufi { transform-origin: 110px 128px; animation: yogaSufi 3.2s ease-in-out infinite; }
+    .anim-shrug { transform-origin: 110px 85px; animation: yogaShrug 1.8s ease-in-out infinite; }
+    .anim-frog { transform-origin: 110px 135px; animation: yogaFrog 2.4s ease-in-out infinite; }
+    .anim-stretch { transform-origin: 110px 128px; animation: yogaStretch 1.4s ease-in-out infinite; }
+    .anim-leglift { transform-origin: 108px 130px; animation: yogaLegLift 3.4s ease-in-out infinite; }
+    .anim-archer { transform-origin: 110px 105px; animation: yogaArcher 3s ease-in-out infinite; }
+    .anim-satkriya { transform-origin: 110px 135px; animation: yogaSatKriya 1.2s ease-in-out infinite; }
+    .anim-nostril { transform-origin: 110px 72px; animation: yogaNostril 4s ease-in-out infinite; }
+    .anim-fold { transform-origin: 76px 128px; animation: yogaFold 4s ease-in-out infinite; }
+    .anim-bow { transform-origin: 110px 120px; animation: yogaBow 3.6s ease-in-out infinite; }
+    .anim-bridge { transform-origin: 110px 125px; animation: yogaBridge 4s ease-in-out infinite; }
   </style>
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white pb-20 sm:pb-6 transition-colors duration-200">
@@ -287,6 +312,10 @@
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Tambah Gerakan</span>
             </button>
+            <button type="button" onclick="addFreestyleTubeExercise()" class="px-4 py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 text-purple-600 dark:text-purple-300 border border-purple-500/30 text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="activity" class="w-4 h-4"></i>
+              <span>+ Resistance Tube (lbs)</span>
+            </button>
 
             <button type="button" onclick="saveFreestyleSession()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg shadow-emerald-600/20 transition active:scale-95">
               <i data-lucide="check-circle-2" class="w-4 h-4"></i>
@@ -311,7 +340,11 @@
             <i data-lucide="sparkles" class="w-4 h-4"></i>
             <span>Generate dengan AI</span>
           </button>
-          <button onclick="openProgramEditor()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 transition active:scale-95">
+          <button onclick="createResistanceTubeProgram()" class="px-4 py-2.5 rounded-xl bg-purple-600/15 hover:bg-purple-600/25 text-purple-600 dark:text-purple-300 border border-purple-500/30 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-95">
+            <i data-lucide="activity" class="w-4 h-4"></i>
+            <span>Preset Resistance Tube</span>
+          </button>
+                    <button onclick="openProgramEditor()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 transition active:scale-95">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Buat Manual</span>
           </button>
@@ -1289,6 +1322,11 @@ function formatDateString(val) {
     // =========================================================================
     // 1. KONSTANTA & STATE GLOBAL APLIKASI
     // =========================================================================
+    const TUBE_LEVELS = [10, 20, 30, 40, 50];
+    function lbsToKg(lbs) {
+      return Math.round((Number(lbs) || 0) * 0.453592 * 10) / 10;
+    }
+
     const STORAGE_KEYS = {
       PROGRAMS: 'fitlog_programs_v3',
       TABATA_PROGRAMS: 'fitlog_tabata_v3',
@@ -1698,16 +1736,20 @@ function formatDateString(val) {
           const lastStats = getLastSessionStatsForExercise(ex.name);
           const suggestedWeight = lastStats && lastStats.weight > 0 ? lastStats.weight : (Number(ex.weight) || 0);
 
+          const isTube = ex.unit === 'tube';
+          const defaultTubeLbs = Number(ex.tubeLbs) || 20;
           return {
             exerciseId: ex.id,
             name: ex.name,
+            unit: isTube ? 'tube' : 'kg',
             restSeconds: Number(ex.restSeconds) || 90,
             sets: Array.from({ length: Number(ex.sets) || 1 }, (_, i) => ({
               setNumber: i + 1,
               targetReps: Number(ex.reps) || 5,
-              targetWeight: Number(ex.weight) || 0,
+              targetWeight: isTube ? lbsToKg(defaultTubeLbs) : (Number(ex.weight) || 0),
               actualReps: Number(ex.reps) || 5,
-              actualWeight: suggestedWeight,
+              actualWeight: isTube ? lbsToKg(defaultTubeLbs) : suggestedWeight,
+              tubeLbs: isTube ? defaultTubeLbs : 0,
               completed: false
             }))
           };
@@ -1872,15 +1914,24 @@ function formatDateString(val) {
             <div class="space-y-1.5">
               <div>
                 <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 mb-0.5">
-                  <span>Beban (kg)</span>
+                  <span>${ex.unit === 'tube' ? 'Tube (lbs)' : 'Beban (kg)'}</span>
                   <div class="flex gap-1">
-                    <button type="button" onclick="stepSetValue(${exIdx}, ${setIdx}, 'actualWeight', -2.5)" class="px-1.5 rounded bg-slate-200 dark:bg-slate-800 font-bold hover:text-emerald-500">-</button>
-                    <button type="button" onclick="stepSetValue(${exIdx}, ${setIdx}, 'actualWeight', 2.5)" class="px-1.5 rounded bg-slate-200 dark:bg-slate-800 font-bold hover:text-emerald-500">+</button>
+                    <button type="button" onclick="toggleTodayExerciseUnit(${exIdx})" class="px-1.5 rounded ${ex.unit === 'tube' ? 'bg-purple-500/20 text-purple-600 dark:text-purple-300' : 'bg-slate-200 dark:bg-slate-800'} font-bold" title="Ganti kg / Resistance Tube">${ex.unit === 'tube' ? 'kg' : 'Tube'}</button>
+                    ${ex.unit !== 'tube' ? `
+                      <button type="button" onclick="stepSetValue(${exIdx}, ${setIdx}, 'actualWeight', -2.5)" class="px-1.5 rounded bg-slate-200 dark:bg-slate-800 font-bold hover:text-emerald-500">-</button>
+                      <button type="button" onclick="stepSetValue(${exIdx}, ${setIdx}, 'actualWeight', 2.5)" class="px-1.5 rounded bg-slate-200 dark:bg-slate-800 font-bold hover:text-emerald-500">+</button>
+                    ` : ''}
                   </div>
                 </div>
-                <input type="number" step="0.5" min="0" value="${s.actualWeight}"
-                  onchange="updateSetActualValue(${exIdx}, ${setIdx}, 'actualWeight', this.value)"
-                  class="w-full px-2 py-1 rounded-lg bg-white dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700/80 text-xs sm:text-sm font-bold text-slate-900 dark:text-white text-center focus:outline-none focus:border-emerald-500" />
+                ${ex.unit === 'tube' ? `
+                  <select onchange="updateSetTubeLbs(${exIdx}, ${setIdx}, this.value)" class="w-full px-1.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/30 text-xs sm:text-sm font-bold text-purple-700 dark:text-purple-300 text-center focus:outline-none focus:border-purple-500">
+                    ${TUBE_LEVELS.map(lbs => `<option value="${lbs}" ${(Number(s.tubeLbs) || 20) === lbs ? 'selected' : ''}>${lbs} lbs</option>`).join('')}
+                  </select>
+                ` : `
+                  <input type="number" step="0.5" min="0" value="${s.actualWeight}"
+                    onchange="updateSetActualValue(${exIdx}, ${setIdx}, 'actualWeight', this.value)"
+                    class="w-full px-2 py-1 rounded-lg bg-white dark:bg-slate-950/90 border border-slate-300 dark:border-slate-700/80 text-xs sm:text-sm font-bold text-slate-900 dark:text-white text-center focus:outline-none focus:border-emerald-500" />
+                `}
               </div>
 
               <div>
@@ -2039,6 +2090,124 @@ function formatDateString(val) {
         showToast('Centang minimal 1 set yang sudah dilakukan sebelum menyimpan!', 'warning');
         return;
       }
+
+      const newLog = {
+        id: 'log-' + Date.now(),
+        date: todaySessionState.date,
+        type: 'program',
+        programId: todaySessionState.programId,
+        programName: todaySessionState.programName,
+        variationId: todaySessionState.variationId,
+        variationName: todaySessionState.variationName,
+        totalSetsCompleted: totalSetsCompleted,
+        totalVolume: totalVolume,
+        exercises: exercisesSummary
+      };
+
+      workoutLogs.unshift(newLog);
+      saveLogsLocal();
+
+      showToast(`Sesi ${newLog.variationName} tersimpan (${totalSetsCompleted} set, ${totalVolume} kg)!`, 'success');
+      resetTimer(true);
+
+      if (gasUrl) {
+        await pushToGoogleSheets({ action: 'addLog', data: newLog });
+      }
+
+      switchTab('history');
+    }
+
+    // --- Quick Log / Latihan Bebas ---
+    function renderFreestyleList() {
+      const list = document.getElementById('freestyle-exercises-list');
+      list.innerHTML = freestyleExercises.map((item, idx) => {
+        const isTube = item.unit === 'tube';
+        const curLbs = Number(item.tubeLbs) || 20;
+        return `
+        <div class="grid grid-cols-12 gap-2 items-center bg-slate-100 dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+          <div class="col-span-12 sm:col-span-4">
+            <label class="block text-[10px] text-slate-500 dark:text-slate-400">Gerakan</label>
+            <input type="text" value="${escapeHtml(item.name)}" onchange="freestyleExercises[${idx}].name = this.value" placeholder="Nama gerakan" class="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white" />
+          </div>
+          <div class="col-span-3 sm:col-span-2">
+            <label class="block text-[10px] text-slate-500 dark:text-slate-400">Set</label>
+            <input type="number" min="1" value="${item.sets}" onchange="freestyleExercises[${idx}].sets = Number(this.value)" class="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-bold text-center text-slate-900 dark:text-white" />
+          </div>
+          <div class="col-span-3 sm:col-span-2">
+            <label class="block text-[10px] text-slate-500 dark:text-slate-400">Reps</label>
+            <input type="number" min="1" value="${item.reps}" onchange="freestyleExercises[${idx}].reps = Number(this.value)" class="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-bold text-center text-slate-900 dark:text-white" />
+          </div>
+          <div class="col-span-5 sm:col-span-3">
+            <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
+              <span>${isTube ? 'Resistance Tube' : 'Beban (kg)'}</span>
+              <button type="button" onclick="toggleFreestyleUnit(${idx})" class="text-[10px] font-bold text-purple-600 dark:text-purple-400 hover:underline">${isTube ? 'Ganti kg' : 'Pakai Tube'}</button>
+            </div>
+            ${isTube ? `
+              <select onchange="freestyleExercises[${idx}].tubeLbs = Number(this.value)" class="w-full px-2 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/40 text-xs font-bold text-center text-purple-700 dark:text-purple-300">
+                ${TUBE_LEVELS.map(lbs => `<option value="${lbs}" ${curLbs === lbs ? 'selected' : ''}>${lbs} lbs (~${lbsToKg(lbs)} kg)</option>`).join('')}
+              </select>
+            ` : `
+              <input type="number" min="0" step="0.5" value="${item.weight}" onchange="freestyleExercises[${idx}].weight = Number(this.value)" class="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-bold text-center text-slate-900 dark:text-white" />
+            `}
+          </div>
+          <div class="col-span-1 flex justify-end pt-3">
+            <button type="button" onclick="freestyleExercises.splice(${idx}, 1); renderFreestyleList();" class="p-1.5 text-slate-400 hover:text-rose-500">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleFreestyleUnit(idx) {
+      const item = freestyleExercises[idx];
+      if (!item) return;
+      if (item.unit === 'tube') {
+        item.unit = 'kg';
+      } else {
+        item.unit = 'tube';
+        item.tubeLbs = item.tubeLbs || 20;
+      }
+      renderFreestyleList();
+    }
+
+    function addFreestyleExercise() {
+      freestyleExercises.push({ name: '', sets: 3, reps: 10, weight: 0, unit: 'kg', tubeLbs: 20 });
+      renderFreestyleList();
+    }
+
+    function addFreestyleTubeExercise() {
+      freestyleExercises.push({ name: 'Resistance Tube Row', sets: 3, reps: 12, weight: 0, unit: 'tube', tubeLbs: 20 });
+      renderFreestyleList();
+    }
+
+    async function saveFreestyleSession() {
+      const title = document.getElementById('freestyle-session-title').value.trim() || 'Latihan Bebas';
+      const valid = freestyleExercises.filter(e => e.name.trim() !== '');
+      if (valid.length === 0) {
+        showToast('Tambahkan minimal 1 gerakan terlebih dahulu!', 'warning');
+        return;
+      }
+
+      let totalSets = 0;
+      let totalVolume = 0;
+      const summary = valid.map(e => {
+        const sCount = Number(e.sets) || 1;
+        const rCount = Number(e.reps) || 1;
+        const isTube = e.unit === 'tube';
+        const lbsVal = Number(e.tubeLbs) || 20;
+        const wVal = isTube ? lbsToKg(lbsVal) : (Number(e.weight) || 0);
+        totalSets += sCount;
+        totalVolume += Math.round(sCount * rCount * wVal);
+        return {
+          name: isTube ? `${e.name.trim()} (Tube ${lbsVal} lbs)` : e.name.trim(),
+          setsCompleted: sCount,
+          totalTargetSets: sCount,
+          setsDetail: Array.from({ length: sCount }, (_, i) => ({ set: i + 1, reps: rCount, weight: wVal }))
+        };
+      });
 
       const newLog = {
         id: 'log-' + Date.now(),
@@ -2353,10 +2522,20 @@ function formatDateString(val) {
                   <input type="number" min="1" value="${ex.reps}" onchange="editorVariationsTemp[${vIdx}].exercises[${exIdx}].reps = Number(this.value)"
                     class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white text-center font-bold" />
                 </div>
-                <div class="col-span-3 sm:col-span-2">
-                  <label class="block text-[10px] text-slate-500 dark:text-slate-400">Beban (kg)</label>
-                  <input type="number" min="0" step="0.5" value="${ex.weight}" onchange="editorVariationsTemp[${vIdx}].exercises[${exIdx}].weight = Number(this.value)"
-                    class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white text-center font-bold" />
+                <div class="col-span-5 sm:col-span-2">
+                  <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400">
+                    <span>${ex.unit === 'tube' ? 'Tube' : 'Beban (kg)'}</span>
+                    <button type="button" onclick="toggleEditorExerciseUnit(${vIdx}, ${exIdx})" class="font-bold text-purple-600 dark:text-purple-400 hover:underline">${ex.unit === 'tube' ? 'kg' : 'Tube'}</button>
+                  </div>
+                  ${ex.unit === 'tube' ? `
+                    <select onchange="editorVariationsTemp[${vIdx}].exercises[${exIdx}].tubeLbs = Number(this.value); editorVariationsTemp[${vIdx}].exercises[${exIdx}].weight = lbsToKg(this.value);"
+                      class="w-full px-1.5 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/40 text-xs text-purple-700 dark:text-purple-300 text-center font-bold">
+                      ${TUBE_LEVELS.map(lbs => `<option value="${lbs}" ${(Number(ex.tubeLbs) || 20) === lbs ? 'selected' : ''}>${lbs} lbs</option>`).join('')}
+                    </select>
+                  ` : `
+                    <input type="number" min="0" step="0.5" value="${ex.weight}" onchange="editorVariationsTemp[${vIdx}].exercises[${exIdx}].weight = Number(this.value)"
+                      class="w-full px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-white text-center font-bold" />
+                  `}
                 </div>
                 <div class="col-span-2 sm:col-span-1">
                   <label class="block text-[10px] text-slate-500 dark:text-slate-400">Rest(s)</label>
@@ -3940,6 +4119,239 @@ Pertanyaan user: ${userPrompt}`;
           </g>
         </svg>`
       },
+      spinal_twist: {
+        id: 'spinal_twist',
+        name: 'Spinal Twist (Tangan di Bahu)',
+        subtitle: 'Kundalini Kriya • Rotasi Torso',
+        category: 'Kundalini',
+        duration: 60,
+        breath: 'Tarik napas putar ke kiri (Sat) • Embuskan putar ke kanan (Nam)',
+        desc: 'Duduk bersila tegak, letakkan jari di bahu (4 jari di depan, ibu jari di belakang) dengan siku sejajar lantai. Putar torso ke kiri saat menarik napas dan ke kanan saat mengembuskan napas.',
+        benefit: 'Manfaat: Melemaskan otot punggung atas, bahu, dan melancarkan pencernaan.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-teal-500/15 yoga-halo" />
+          <line x1="35" y1="142" x2="185" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <path d="M74 138 Q110 128 146 138" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          <g class="anim-twist">
+            <line x1="110" y1="76" x2="110" y2="132" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <line x1="68" y1="84" x2="152" y2="84" stroke="currentColor" stroke-width="6" stroke-linecap="round" class="text-indigo-400" />
+            <circle cx="110" cy="56" r="12" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          </g>
+        </svg>`
+      },
+      sufi_grind: {
+        id: 'sufi_grind',
+        name: 'Sufi Grind (Putaran Pinggul)',
+        subtitle: 'Kundalini Kriya • Pinggul & Punggung Bawah',
+        category: 'Kundalini',
+        duration: 60,
+        breath: 'Tarik napas saat bergerak ke depan • Embuskan saat memutar ke belakang',
+        desc: 'Duduk bersila, letakkan kedua tangan di lutut. Putar torso membentuk lingkaran besar dari dasar pinggul searah jarum jam, lalu ganti arah di tengah durasi.',
+        benefit: 'Manfaat: Melumasi sendi pinggul dan meredakan ketegangan punggung bawah.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-emerald-500/15 yoga-halo" />
+          <line x1="35" y1="142" x2="185" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <path d="M74 138 Q110 128 146 138" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          <g class="anim-sufi">
+            <path d="M110 132 Q114 102 110 78" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <circle cx="110" cy="58" r="12" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          </g>
+        </svg>`
+      },
+      shoulder_shrugs: {
+        id: 'shoulder_shrugs',
+        name: 'Shoulder Shrugs (Angkat Bahu)',
+        subtitle: 'Kundalini Kriya • Pelepas Stres Bahu',
+        category: 'Kundalini',
+        duration: 45,
+        breath: 'Tarik napas angkat kedua bahu ke telinga • Embuskan jatuhkan cepat',
+        desc: 'Duduk bersila tegak dengan tangan di lutut. Tarik napas kuat sambil mengangkat kedua bahu tinggi mendekati telinga, lalu embuskan dan jatuhkan bahu sepenuhnya.',
+        benefit: 'Manfaat: Melepas pegal leher dan bahu akibat duduk lama atau latihan beban atas.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-sky-500/15 yoga-halo" />
+          <line x1="35" y1="142" x2="185" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <path d="M74 138 Q110 128 146 138" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          <line x1="110" y1="78" x2="110" y2="132" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+          <circle cx="110" cy="56" r="12" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          <g class="anim-shrug">
+            <path d="M84 86 Q110 80 136 86" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" class="text-sky-400" />
+          </g>
+        </svg>`
+      },
+      frog_pose: {
+        id: 'frog_pose',
+        name: 'Frog Pose (Mandukasana Dinamis)',
+        subtitle: 'Kundalini Kriya • Paha & Energi',
+        category: 'Kundalini',
+        duration: 45,
+        breath: 'Tarik napas saat berdiri/meluruskan kaki • Embuskan saat kembali jongkok',
+        desc: 'Jongkok dengan lutut terbuka, ujung jari tangan menyentuh lantai di depan, dan tumit saling menempel terangkat. Tarik napas luruskan kaki dengan kepala menunduk, embuskan kembali jongkok.',
+        benefit: 'Manfaat: Menguatkan paha, melenturkan hamstring, dan memompa sirkulasi darah.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-amber-500/15 yoga-halo" />
+          <line x1="30" y1="142" x2="190" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <g class="anim-frog">
+            <path d="M86 138 L94 106 L126 106 L134 138" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" class="text-teal-500 dark:text-teal-400" />
+            <circle cx="110" cy="86" r="12" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+            <line x1="110" y1="98" x2="110" y2="138" stroke="currentColor" stroke-width="5" stroke-linecap="round" class="text-amber-400" />
+          </g>
+        </svg>`
+      },
+      stretch_pose: {
+        id: 'stretch_pose',
+        name: 'Stretch Pose (Core 15 cm)',
+        subtitle: 'Kundalini Kriya • Aktivasi Pusat Perut',
+        category: 'Kundalini',
+        duration: 45,
+        breath: 'Napas Api (Breath of Fire) ritmis sambil menatap ujung jari kaki',
+        desc: 'Berbaring telentang, angkat kepala, bahu, dan kedua kaki lurus sekitar 15 cm dari matras. Arahkan kedua tangan lurus ke arah jari kaki dengan punggung bawah menempel di lantai.',
+        benefit: 'Manfaat: Menguatkan otot perut bagian dalam (core) dan menstabilkan pusat energi.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-amber-500/15 yoga-halo" />
+          <line x1="25" y1="142" x2="195" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <g class="anim-stretch">
+            <path d="M56 112 Q84 134 114 132 L176 114" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <circle cx="48" cy="100" r="11" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+            <line x1="74" y1="120" x2="132" y2="114" stroke="currentColor" stroke-width="5" stroke-linecap="round" class="text-amber-400" />
+          </g>
+        </svg>`
+      },
+      leg_lifts: {
+        id: 'leg_lifts',
+        name: 'Leg Lifts 90° (Angkat Kaki)',
+        subtitle: 'Kundalini Kriya • Core & Pinggul',
+        category: 'Kundalini',
+        duration: 60,
+        breath: 'Tarik napas angkat kaki 90° • Embuskan turunkan perlahan ke lantai',
+        desc: 'Berbaring telentang dengan tangan di bawah bokong untuk menopang punggung bawah. Angkat kedua kaki lurus ke atas hingga 90°, lalu turunkan perlahan tanpa menyentuh matras.',
+        benefit: 'Manfaat: Melatih otot perut bawah dan menjaga stabilitas panggul.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-teal-500/15 yoga-halo" />
+          <line x1="25" y1="142" x2="195" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <circle cx="48" cy="126" r="11" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          <line x1="62" y1="130" x2="110" y2="132" stroke="currentColor" stroke-width="9" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+          <g class="anim-leglift">
+            <line x1="110" y1="132" x2="178" y2="132" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          </g>
+        </svg>`
+      },
+      archer_pose: {
+        id: 'archer_pose',
+        name: 'Archer Pose (Pemanah)',
+        subtitle: 'Kundalini Kriya • Keseimbangan & Fokus',
+        category: 'Kundalini',
+        duration: 60,
+        breath: 'Napas panjang & kuat • Fokus pandangan ke ujung ibu jari depan',
+        desc: 'Langkahkan kaki kanan ke depan menekuk 90° dan kaki kiri lurus ke belakang. Rentangkan lengan kanan ke depan (ibu jari ke atas) dan tarik siku kiri ke belakang seolah menarik busur panah.',
+        benefit: 'Manfaat: Melatih kekuatan kaki, postur bahu, dan konsentrasi mental.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-indigo-500/15 yoga-halo" />
+          <line x1="25" y1="142" x2="195" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <path d="M108 102 L72 138 M108 102 L144 120 L144 140" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" class="text-teal-500 dark:text-teal-400" />
+          <g class="anim-archer">
+            <line x1="108" y1="68" x2="108" y2="104" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <circle cx="108" cy="50" r="11" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+            <line x1="78" y1="78" x2="164" y2="74" stroke="currentColor" stroke-width="6" stroke-linecap="round" class="text-indigo-400" />
+          </g>
+        </svg>`
+      },
+      sat_kriya: {
+        id: 'sat_kriya',
+        name: 'Sat Kriya (Duduk Tumit)',
+        subtitle: 'Kundalini Inti • Mantra Sat Nam',
+        category: 'Kundalini',
+        duration: 60,
+        breath: 'Ucapkan "Sat" tarik pusar ke dalam • "Nam" lepaskan rileks',
+        desc: 'Duduk di atas tumit (Rock Pose), satukan telapak tangan dan luruskan kedua lengan ke atas mengapit telinga. Pompa otot pusar ritmis mengikuti irama Sat-Nam.',
+        benefit: 'Manfaat: Memperkuat sistem pencernaan, postur tulang belakang, dan ketenangan batin.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="58" fill="currentColor" class="text-teal-500/20 yoga-halo" />
+          <line x1="35" y1="142" x2="185" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <g class="anim-satkriya">
+            <path d="M90 136 L124 136" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+            <line x1="110" y1="84" x2="110" y2="132" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <circle cx="110" cy="68" r="11" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+            <line x1="104" y1="82" x2="108" y2="28" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" class="text-teal-400" />
+            <line x1="116" y1="82" x2="112" y2="28" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" class="text-teal-400" />
+          </g>
+        </svg>`
+      },
+      alternate_nostril: {
+        id: 'alternate_nostril',
+        name: 'Alternate Nostril (Nadi Shodhana)',
+        subtitle: 'Pranayama • Keseimbangan Napas',
+        category: 'Pranayama',
+        duration: 60,
+        breath: 'Tarik napas hidung kiri 4 detik • Embuskan hidung kanan 4 detik (bergantian)',
+        desc: 'Duduk bersila tegak. Gunakan ibu jari kanan untuk menutup lubang hidung kanan dan tarik napas lewat kiri, lalu tutup kiri dengan jari manis dan embuskan lewat kanan.',
+        benefit: 'Manfaat: Menyeimbangkan sistem saraf, menurunkan stres, dan meningkatkan fokus.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-indigo-500/15 yoga-halo" />
+          <line x1="35" y1="142" x2="185" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <path d="M74 138 Q110 128 146 138" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          <line x1="110" y1="78" x2="110" y2="132" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+          <circle cx="110" cy="58" r="13" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          <path d="M114 96 L126 78 L112 62" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400 anim-nostril" />
+        </svg>`
+      },
+      life_nerve_stretch: {
+        id: 'life_nerve_stretch',
+        name: 'Life Nerve Stretch (Seated Fold)',
+        subtitle: 'Kundalini & Recovery • Hamstring',
+        category: 'Pemulihan',
+        duration: 60,
+        breath: 'Tarik napas panjangkan punggung • Embuskan membungkuk ke arah kaki',
+        desc: 'Duduk dengan kedua kaki lurus ke depan (atau satu kaki ditekuk ke dalam). Raih ujung jari kaki atau tulang kering sambil menjaga punggung tetap panjang dan rileks.',
+        benefit: 'Manfaat: Meregangkan saraf sciatic, hamstring, dan punggung bawah setelah Squat/Deadlift.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-teal-500/15 yoga-halo" />
+          <line x1="25" y1="142" x2="195" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <line x1="74" y1="136" x2="180" y2="136" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          <g class="anim-fold">
+            <path d="M74 134 Q102 98 144 114" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <line x1="120" y1="108" x2="174" y2="130" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" class="text-teal-400" />
+            <circle cx="152" cy="112" r="11" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          </g>
+        </svg>`
+      },
+      bow_pose: {
+        id: 'bow_pose',
+        name: 'Bow Pose (Dhanurasana)',
+        subtitle: 'Kundalini & Asana • Pembuka Dada',
+        category: 'Asana',
+        duration: 45,
+        breath: 'Napas dalam • Biarkan perut sedikit terayun lembut di atas matras',
+        desc: 'Berbaring tengkurap, tekuk kedua lutut dan pegang pergelangan kaki dari luar. Tarik napas sambil menendang kaki ke belakang untuk mengangkat dada dan paha dari matras.',
+        benefit: 'Manfaat: Membuka bahu, dada, dan meregangkan otot paha depan (quads).',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-emerald-500/15 yoga-halo" />
+          <line x1="25" y1="142" x2="195" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <g class="anim-bow">
+            <path d="M62 84 Q110 148 162 82" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" class="text-emerald-500 dark:text-emerald-400" />
+            <line x1="82" y1="104" x2="156" y2="84" stroke="currentColor" stroke-width="5" stroke-linecap="round" class="text-teal-400" />
+            <circle cx="56" cy="70" r="11" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          </g>
+        </svg>`
+      },
+      bridge_pose: {
+        id: 'bridge_pose',
+        name: 'Bridge Pose (Setu Bandhasana)',
+        subtitle: 'Active Recovery • Pinggul & Punggung',
+        category: 'Pemulihan',
+        duration: 60,
+        breath: 'Tarik napas angkat pinggul • Embuskan turunkan perlahan ruas demi ruas',
+        desc: 'Berbaring telentang dengan lutut ditekuk dan telapak kaki selebar pinggul. Tekan tumit ke lantai untuk mengangkat pinggul ke atas sambil menjaga bahu tetap menempel di matras.',
+        benefit: 'Manfaat: Mengaktifkan glutes secara ringan dan membuka otot pinggul depan.',
+        svg: `<svg viewBox="0 0 220 170" class="w-full h-full">
+          <circle cx="110" cy="85" r="56" fill="currentColor" class="text-sky-500/15 yoga-halo" />
+          <line x1="25" y1="142" x2="195" y2="142" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-slate-300 dark:text-slate-700" />
+          <circle cx="48" cy="126" r="11" fill="currentColor" class="text-emerald-500 dark:text-emerald-400" />
+          <line x1="158" y1="102" x2="168" y2="138" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="text-teal-500 dark:text-teal-400" />
+          <g class="anim-bridge">
+            <path d="M62 132 L116 96 L158 102" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-500 dark:text-emerald-400" />
+          </g>
+        </svg>`
+      },
       savasana: {
         id: 'savasana',
         name: 'Savasana & Meditasi Sat Nam',
@@ -3969,9 +4381,24 @@ Pertanyaan user: ${userPrompt}`;
           category: 'Kundalini',
           steps: [
             { poseId: 'spinal_flex', duration: 60 },
-            { poseId: 'cat_cow', duration: 60 },
+            { poseId: 'spinal_twist', duration: 60 },
+            { poseId: 'sufi_grind', duration: 60 },
             { poseId: 'breath_of_fire', duration: 45 },
             { poseId: 'ego_eradicator', duration: 60 },
+            { poseId: 'sat_kriya', duration: 60 },
+            { poseId: 'savasana', duration: 90 }
+          ]
+        },
+        {
+          id: 'kundalini_core_energy',
+          name: 'Kundalini Core & Energi',
+          category: 'Kundalini',
+          steps: [
+            { poseId: 'cat_cow', duration: 60 },
+            { poseId: 'stretch_pose', duration: 45 },
+            { poseId: 'leg_lifts', duration: 60 },
+            { poseId: 'frog_pose', duration: 45 },
+            { poseId: 'archer_pose', duration: 60 },
             { poseId: 'savasana', duration: 90 }
           ]
         },
@@ -3983,6 +4410,8 @@ Pertanyaan user: ${userPrompt}`;
             { poseId: 'cat_cow', duration: 60 },
             { poseId: 'down_dog', duration: 60 },
             { poseId: 'cobra', duration: 45 },
+            { poseId: 'bridge_pose', duration: 60 },
+            { poseId: 'life_nerve_stretch', duration: 60 },
             { poseId: 'child_pose', duration: 60 },
             { poseId: 'savasana', duration: 90 }
           ]
@@ -3992,9 +4421,10 @@ Pertanyaan user: ${userPrompt}`;
           name: 'Active Recovery: Bahu & Punggung',
           category: 'Active Recovery',
           steps: [
-            { poseId: 'spinal_flex', duration: 60 },
+            { poseId: 'shoulder_shrugs', duration: 45 },
+            { poseId: 'spinal_twist', duration: 60 },
             { poseId: 'cat_cow', duration: 60 },
-            { poseId: 'cobra', duration: 45 },
+            { poseId: 'bow_pose', duration: 45 },
             { poseId: 'child_pose', duration: 60 },
             { poseId: 'savasana', duration: 60 }
           ]
@@ -4004,8 +4434,10 @@ Pertanyaan user: ${userPrompt}`;
           name: 'Active Recovery: Pinggul & Kaki',
           category: 'Active Recovery',
           steps: [
+            { poseId: 'sufi_grind', duration: 60 },
             { poseId: 'down_dog', duration: 60 },
-            { poseId: 'cat_cow', duration: 60 },
+            { poseId: 'bridge_pose', duration: 60 },
+            { poseId: 'life_nerve_stretch', duration: 60 },
             { poseId: 'child_pose', duration: 75 },
             { poseId: 'savasana', duration: 90 }
           ]
@@ -4015,7 +4447,8 @@ Pertanyaan user: ${userPrompt}`;
           name: 'Deep Stress Relief & Napas',
           category: 'Relaksasi',
           steps: [
-            { poseId: 'spinal_flex', duration: 60 },
+            { poseId: 'shoulder_shrugs', duration: 45 },
+            { poseId: 'alternate_nostril', duration: 60 },
             { poseId: 'child_pose', duration: 60 },
             { poseId: 'savasana', duration: 120 }
           ]
@@ -4480,6 +4913,83 @@ Pertanyaan user: ${userPrompt}`;
       if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+    }
+
+    function toggleTodayExerciseUnit(exIdx) {
+      if (!todaySessionState || !todaySessionState.exercises[exIdx]) return;
+      const ex = todaySessionState.exercises[exIdx];
+      ex.unit = ex.unit === 'tube' ? 'kg' : 'tube';
+      if (ex.unit === 'tube') {
+        ex.sets.forEach(s => {
+          s.tubeLbs = s.tubeLbs || 20;
+          s.actualWeight = lbsToKg(s.tubeLbs);
+        });
+      }
+      saveTodaySessionLocal();
+      renderTodayView();
+    }
+
+    function updateSetTubeLbs(exIdx, setIdx, lbsVal) {
+      if (!todaySessionState || !todaySessionState.exercises[exIdx]) return;
+      const s = todaySessionState.exercises[exIdx].sets[setIdx];
+      if (!s) return;
+      s.tubeLbs = Number(lbsVal) || 20;
+      s.actualWeight = lbsToKg(s.tubeLbs);
+      saveTodaySessionLocal();
+      renderTodayView();
+    }
+
+    function toggleEditorExerciseUnit(vIdx, exIdx) {
+      const ex = editorVariationsTemp[vIdx]?.exercises[exIdx];
+      if (!ex) return;
+      if (ex.unit === 'tube') {
+        ex.unit = 'kg';
+      } else {
+        ex.unit = 'tube';
+        ex.tubeLbs = ex.tubeLbs || 20;
+        ex.weight = lbsToKg(ex.tubeLbs);
+      }
+      renderEditorVariations();
+    }
+
+    async function createResistanceTubeProgram() {
+      const newProg = {
+        id: 'prog-tube-' + Date.now(),
+        name: 'Resistance Tube Full Body (10–50 lbs)',
+        active: true,
+        days: [1, 3, 5],
+        variations: [
+          {
+            id: 'var-tube-a-' + Date.now(),
+            name: 'Tube Upper & Core',
+            exercises: [
+              { id: 'ex-t1-' + Date.now(), name: 'Tube Chest Press', sets: 3, reps: 12, weight: lbsToKg(30), unit: 'tube', tubeLbs: 30, restSeconds: 60 },
+              { id: 'ex-t2-' + Date.now(), name: 'Tube Seated Row', sets: 3, reps: 12, weight: lbsToKg(40), unit: 'tube', tubeLbs: 40, restSeconds: 60 },
+              { id: 'ex-t3-' + Date.now(), name: 'Tube Shoulder Press', sets: 3, reps: 12, weight: lbsToKg(20), unit: 'tube', tubeLbs: 20, restSeconds: 60 },
+              { id: 'ex-t4-' + Date.now(), name: 'Tube Bicep Curl', sets: 3, reps: 15, weight: lbsToKg(20), unit: 'tube', tubeLbs: 20, restSeconds: 45 },
+              { id: 'ex-t5-' + Date.now(), name: 'Tube Tricep Pushdown', sets: 3, reps: 15, weight: lbsToKg(10), unit: 'tube', tubeLbs: 10, restSeconds: 45 }
+            ]
+          },
+          {
+            id: 'var-tube-b-' + Date.now(),
+            name: 'Tube Lower & Pull',
+            exercises: [
+              { id: 'ex-t6-' + Date.now(), name: 'Tube Squat', sets: 4, reps: 15, weight: lbsToKg(50), unit: 'tube', tubeLbs: 50, restSeconds: 75 },
+              { id: 'ex-t7-' + Date.now(), name: 'Tube Romanian Deadlift', sets: 3, reps: 12, weight: lbsToKg(40), unit: 'tube', tubeLbs: 40, restSeconds: 75 },
+              { id: 'ex-t8-' + Date.now(), name: 'Tube Lat Pulldown', sets: 3, reps: 12, weight: lbsToKg(30), unit: 'tube', tubeLbs: 30, restSeconds: 60 },
+              { id: 'ex-t9-' + Date.now(), name: 'Tube Face Pull', sets: 3, reps: 15, weight: lbsToKg(10), unit: 'tube', tubeLbs: 10, restSeconds: 45 }
+            ]
+          }
+        ]
+      };
+      programs.forEach(p => { p.active = false; });
+      programs.unshift(newProg);
+      saveProgramsLocal();
+      todaySessionState = null;
+      saveTodaySessionLocal();
+      renderProgramsView();
+      showToast('Program Resistance Tube (10–50 lbs) dibuat & diaktifkan!', 'success');
+      if (gasUrl) await pushToGoogleSheets({ action: 'syncPrograms', programs: programs });
     }
 
     function toggleHeaderSettingsMenu(event) {
